@@ -1,0 +1,22 @@
+{
+    "Run Topic" : "Tollbooth", 
+    "System" : {
+        "input_fps" : 20,
+        "window_size" : 10,
+        "skip_amount" : 10
+    },
+
+    "LLM" : {
+        "model_name" : "Test",
+        "model_version" : "Random"
+    },
+    "Topics" : {
+        "Running Example" : {
+            "kafka_topic" : "tollbooth_video",
+            "video_sender" : "Topics/Tollbooth/Data/send_video_red.py",
+            "Queries" : {
+                "Query_Grey_Renault_Plates" : "Topics/Tollbooth/Queries/Query_Grey_Renault_Plates/query_grey_renault_plates_optimised_skipping.py"
+            }
+        }
+    }
+}
