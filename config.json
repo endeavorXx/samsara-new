@@ -1,5 +1,5 @@
 {
-    "Run Topic" : "Tollbooth", 
+    "Run Topic" : "Running Example", 
     "System" : {
         "input_fps" : 20,
         "window_size" : 10,
@@ -13,9 +13,9 @@
     "Topics" : {
         "Running Example" : {
             "kafka_topic" : "tollbooth_video",
-            "video_sender" : "Topics/Tollbooth/Data/send_video_red.py",
+            "video_sender" : "Topics/Running_Example/Data/send_video_red.py",
             "Queries" : {
-                "Query_Grey_Renault_Plates" : "Topics/Tollbooth/Queries/Query_Grey_Renault_Plates/query_grey_renault_plates_optimised_skipping.py"
+                "Stolen Red Cars Physical" : "Topics/Running_Example/Queries/Query_Stolen_Red_Cars/query_stolen_red_cars_physical.py"
             }
         }
     }

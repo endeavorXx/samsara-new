@@ -20,7 +20,7 @@ fps = int(args.fps)
 
 producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
 
-video_path = "Topics/Tollbooth/Data/cars-me/04/out_04"
+video_path = "Topics/Running_Example/Data/cars-me/04/0_RED"
 
 def send_message(key, value):
     producer.send(

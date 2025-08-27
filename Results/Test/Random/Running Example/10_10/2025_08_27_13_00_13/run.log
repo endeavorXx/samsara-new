@@ -1,0 +1,30 @@
+2025-08-27 13:00:24,397 [INFO] Command succeeded: docker cp llm_call.py jobmanager:/tmp/llm_call.py
+2025-08-27 13:00:24,512 [INFO] Command succeeded: docker cp helper_functions.py jobmanager:/tmp/helper_functions.py
+2025-08-27 13:00:24,628 [INFO] Command succeeded: docker cp config.json jobmanager:/tmp/config.json
+2025-08-27 13:00:24,782 [INFO] Command succeeded: docker cp yolo11n.pt jobmanager:/tmp/yolo11n.pt
+2025-08-27 13:00:24,900 [ERROR] Command failed: ['docker', 'exec', '-it', 'docker-kafka-1', 'kafka-topics.sh', '--create', '--topic', 'tollbooth_video', '--bootstrap-server', 'localhost:9092', '--partitions', '1', '--replication-factor', '1', '--if-not-exists']
+2025-08-27 13:00:24,900 [ERROR] Exit code: 1
+2025-08-27 13:00:24,900 [ERROR] Exit code: Error response from daemon: container 7ee977ee5010d38ff6b6ee1ca3385aa19b2ebef85e8e2779da92213b3cf9b6ea is not running
+
+2025-08-27 13:00:25,209 [ERROR] Command failed: ['python3', 'Topics/Tollbooth/Data/send_video_red.py', '--topic', 'tollbooth_video', '--fps', '20']
+2025-08-27 13:00:25,209 [ERROR] Exit code: 1
+2025-08-27 13:00:25,209 [ERROR] Exit code: Traceback (most recent call last):
+  File "/home/streaming/Projects/Samsara/Topics/Tollbooth/Data/send_video_red.py", line 21, in <module>
+    producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/streaming/miniconda3/envs/mms_benchmark/lib/python3.11/site-packages/kafka/producer/kafka.py", line 383, in __init__
+    client = self.config['kafka_client'](
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/streaming/miniconda3/envs/mms_benchmark/lib/python3.11/site-packages/kafka/client_async.py", line 241, in __init__
+    self.config['api_version'] = self.check_version(timeout=check_timeout)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/streaming/miniconda3/envs/mms_benchmark/lib/python3.11/site-packages/kafka/client_async.py", line 918, in check_version
+    raise Errors.NoBrokersAvailable()
+kafka.errors.NoBrokersAvailable: NoBrokersAvailable
+
+2025-08-27 13:00:25,209 [INFO] 
+2025-08-27 13:00:25,209 [INFO] Listening on: running_example_stolen_red_cars_physical
+2025-08-27 13:00:25,211 [ERROR] Connect attempt to <BrokerConnection client_id=kafka-python-2.0.5, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]> returned error 111. Disconnecting.
+2025-08-27 13:00:25,211 [ERROR] <BrokerConnection client_id=kafka-python-2.0.5, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. KafkaConnectionError: 111 ECONNREFUSED
+2025-08-27 13:00:25,211 [ERROR] Connect attempt to <BrokerConnection client_id=kafka-python-2.0.5, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]> returned error 111. Disconnecting.
+2025-08-27 13:00:25,211 [ERROR] <BrokerConnection client_id=kafka-python-2.0.5, node_id=bootstrap-0 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. KafkaConnectionError: 111 ECONNREFUSED

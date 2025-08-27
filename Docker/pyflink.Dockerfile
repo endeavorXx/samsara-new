@@ -26,3 +26,5 @@ ENV PATH="$JAVA_HOME/bin:$PATH"
 # Install PyFlink
 RUN pip3 install apache-flink==1.20.1
 RUN pip3 install ujson opencv-python ollama
+RUN pip3 install ultralytics==8.3.187
+RUN pip3 install --force-reinstall "numpy==1.26.4"

@@ -1,0 +1,32 @@
+2025-08-27 13:01:32,161 [INFO] Command succeeded: docker cp llm_call.py jobmanager:/tmp/llm_call.py
+2025-08-27 13:01:32,278 [INFO] Command succeeded: docker cp helper_functions.py jobmanager:/tmp/helper_functions.py
+2025-08-27 13:01:32,400 [INFO] Command succeeded: docker cp config.json jobmanager:/tmp/config.json
+2025-08-27 13:01:32,548 [INFO] Command succeeded: docker cp yolo11n.pt jobmanager:/tmp/yolo11n.pt
+2025-08-27 13:01:34,043 [INFO] Command succeeded: docker exec -it docker-kafka-1 kafka-topics.sh --create --topic tollbooth_video --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --if-not-exists
+2025-08-27 13:01:34,043 [INFO] STDOUT: WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+2025-08-27 13:01:34,043 [INFO] STDOUT: Created topic tollbooth_video.
+2025-08-27 13:01:34,044 [INFO] STDOUT: 
+2025-08-27 13:01:34,356 [INFO] Command succeeded: python3 Topics/Tollbooth/Data/send_video_red.py --topic tollbooth_video --fps 20
+2025-08-27 13:01:34,356 [INFO] STDOUT: Sent 0 frame(s) to topic tollbooth_video.
+2025-08-27 13:01:34,356 [INFO] STDOUT: 
+2025-08-27 13:01:34,356 [INFO] 
+2025-08-27 13:01:34,356 [INFO] Listening on: running_example_stolen_red_cars_physical
+2025-08-27 13:01:34,460 [WARNING] group_id is None: disabling auto-commit.
+2025-08-27 13:01:34,576 [INFO] Command succeeded: docker cp Topics/Running_Example/Queries/Query_Stolen_Red_Cars/query_stolen_red_cars_physical.py jobmanager:/tmp/query.py
+2025-08-27 13:01:34,723 [INFO] Command succeeded: docker exec -d jobmanager flink run -py /tmp/query.py --pyFiles /tmp/llm_call.py /tmp/config.json
+2025-08-27 13:02:06,150 [INFO] Job "Running Example - Stolen Red Cars Physical" was submitted with Job ID 
+2025-08-27 13:03:06,260 [INFO] CONSUMER TIMED OUT: Last message received 1.0 minutes ago. Exiting.
+2025-08-27 13:03:06,260 [INFO] Received 0 messages.
+2025-08-27 13:03:27,365 [ERROR] Command failed: ['docker', 'exec', 'jobmanager', 'flink', 'cancel', '']
+2025-08-27 13:03:27,366 [ERROR] Exit code: 1
+2025-08-27 13:03:27,366 [ERROR] Exit code: Cannot parse JobID from "". The expected format is [0-9a-fA-F]{32}, e.g. fd72014d4c864993a2e5a9287b4a9c5d.
+
+Use the help option (-h or --help) to get help on the command.
+
+2025-08-27 13:03:27,366 [ERROR] Exit code: WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+
+2025-08-27 13:03:32,366 [INFO] 

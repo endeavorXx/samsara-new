@@ -64,6 +64,7 @@ time.sleep(10)
 run_command("docker cp llm_call.py jobmanager:/tmp/llm_call.py")
 run_command("docker cp helper_functions.py jobmanager:/tmp/helper_functions.py")
 run_command("docker cp config.json jobmanager:/tmp/config.json")
+run_command("docker cp yolo11n.pt jobmanager:/tmp/yolo11n.pt")
 
 
 # Create the kafka topic (if not existent)
@@ -111,7 +112,7 @@ for query_name, query_path in QUERIES.items():
     
     
     # Start polling messages
-    idle_timeout = 60
+    idle_timeout = 20
     last_message_time = time.time()
     received_messages = 0
 
