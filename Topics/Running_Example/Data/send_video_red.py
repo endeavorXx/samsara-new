@@ -55,6 +55,7 @@ while cap.isOpened() and frame_id < 100:
     send_message(
         frame_id,
         ujson.dumps({    
+            "frame_id": frame_id,
             "frame" : image_encoded.decode(),
             "plate" : annotation[0],
             "brand" : annotation[1],

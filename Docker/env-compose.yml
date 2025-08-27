@@ -1,23 +1,8 @@
-version: '1'
 services:
-  taskmanager:
-    image: pyflink
-    container_name: taskmanager
-    hostname: taskmanager
-    depends_on:
-      - jobmanager
-    command: taskmanager
-    scale: 1
-    environment:
-      - |
-        FLINK_PROPERTIES=
-        jobmanager.rpc.address: jobmanager
-        taskmanager.numberOfTaskSlots: 6 
-        taskmanager.memory.process.size: 2048m
-        taskmanager.memory.task.off-heap.size: 128m
-        taskmanager.memory.framework.off-heap.size: 128m
-
   jobmanager:
+    build:
+      context: .
+      dockerfile: pyflink.dockerfile
     image: pyflink
     container_name: jobmanager
     hostname: jobmanager
@@ -33,6 +18,27 @@ services:
         rest.address: jobmanager
         rest.port: 8082
       - OLLAMA_HOST=http://host.docker.internal:11434
+
+  taskmanager:
+    build:
+      context: .
+      dockerfile: pyflink.dockerfile
+    image: pyflink
+    container_name: taskmanager
+    hostname: taskmanager
+    depends_on:
+      - jobmanager
+    command: taskmanager
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 6 
+        taskmanager.memory.process.size: 2048m
+        taskmanager.memory.task.off-heap.size: 128m
+        taskmanager.memory.framework.off-heap.size: 128m
+    deploy:
+      replicas: 1
 
   zookeeper:
     image: wurstmeister/zookeeper:latest
@@ -50,10 +56,9 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INSIDE:PLAINTEXT,OUTSIDE:PLAINTEXT
       KAFKA_LISTENERS: INSIDE://0.0.0.0:9093,OUTSIDE://0.0.0.0:9092
       KAFKA_INTER_BROKER_LISTENER_NAME: INSIDE
-
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_CREATE_TOPICS: "input-topic:1:1,output-topic:1:1"
-
       KAFKA_DELETE_TOPIC_ENABLE: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+

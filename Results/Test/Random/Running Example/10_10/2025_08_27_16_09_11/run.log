@@ -1,0 +1,15 @@
+2025-08-27 16:09:22,103 [INFO] Command succeeded: docker cp llm_call.py jobmanager:/tmp/llm_call.py
+2025-08-27 16:09:22,113 [INFO] Command succeeded: docker cp helper_functions.py jobmanager:/tmp/helper_functions.py
+2025-08-27 16:09:22,123 [INFO] Command succeeded: docker cp config.json jobmanager:/tmp/config.json
+2025-08-27 16:09:22,136 [INFO] Command succeeded: docker cp yolo11n.pt jobmanager:/tmp/yolo11n.pt
+2025-08-27 16:09:23,549 [INFO] Command succeeded: docker exec -it docker-kafka-1 kafka-topics.sh --create --topic tollbooth_video --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --if-not-exists
+2025-08-27 16:09:23,549 [INFO] STDOUT: WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+2025-08-27 16:09:23,549 [INFO] STDOUT: Created topic tollbooth_video.
+2025-08-27 16:09:23,549 [INFO] STDOUT: 
+2025-08-27 16:09:30,722 [INFO] Command succeeded: python3 Topics/Running_Example/Data/send_video_red.py --topic tollbooth_video --fps 20
+2025-08-27 16:09:30,722 [INFO] STDOUT: Sent 100 frame(s) to topic tollbooth_video.
+2025-08-27 16:09:30,722 [INFO] STDOUT: 
+2025-08-27 16:09:30,722 [INFO] 
+2025-08-27 16:09:30,722 [INFO] Listening on: running_example_stolen_red_cars_physical
+2025-08-27 16:09:30,827 [WARNING] group_id is None: disabling auto-commit.
+2025-08-27 16:09:30,838 [INFO] Command succeeded: docker cp Topics/Running_Example/Queries/Query_Stolen_Red_Cars/query_stolen_red_cars_physical.py jobmanager:/tmp/query.py
