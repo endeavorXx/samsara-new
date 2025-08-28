@@ -119,6 +119,7 @@ class MapLLMExtraction(MapFunction):
         global SKIP_AMOUNT
         global SKIP_COUNTDOWN
         global LLM
+        global LLM_VERSION
     
         answer = ""
         llm = ""
@@ -136,7 +137,8 @@ class MapLLMExtraction(MapFunction):
                 time.sleep(0.25)        
 
             else:
-                answer, llm = prompt_llm(data["image"],self.prompt)
+                llm = LLM+"-"+LLM_VERSION
+                answer = prompt_llm(llm, data["image"],self.prompt)
 
         end = time.time_ns()//1_000_000
       
@@ -151,11 +153,10 @@ class MapLLMExtraction(MapFunction):
         data["error"] = False #Check if answer was invalid
         data["error_reason"] = "" #Why answer was invalid
         data["car_plate"] = "" #Plate of the car
-
         answer = answer.upper().split()
         if len(answer) > 1:
             data["error"] = True 
-            data["error_reason"] = "LLM answered with too many words"
+            data["error_reason"] = "LLM answered with too many words. Answer was: "+''.join(answer)
 
             """
         Three possibilities:  
@@ -304,7 +305,7 @@ class MapAddMetrics(MapFunction):
 env = StreamExecutionEnvironment.get_execution_environment()
 
 prompt_extraction = """
-Analyze the image and follow these rules: Extract the license plate of the car in the image. If any part of it is readable, return it as a string; if not readable, return the string "plate". Output exactly a single final string with no punctuation. Do not add any extra text or explanation. Examples of valid outputs (do not copy, take as an example): ABC1234; plate; SMG.
+Analyze the image and follow these rules: Extract the license plate of the car in the image. If any part of it is readable, return it as a string; if not readable at all, return the string "plate". Output exactly a single final string with no punctuation. Do not add any extra text or explanation. Here are three examples of valid outputs (do not copy, take as an example): ABC1234 plate SMG.
 """
 car_color = "RED"
 car_plate_pattern= "ABC"

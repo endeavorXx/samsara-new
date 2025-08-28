@@ -99,16 +99,19 @@ for query_name, query_path in QUERIES.items():
 
     # Copy the query to the jobmanager
     run_command(f"docker cp {query_path} jobmanager:/tmp/query.py")
+    
     # Submit the job to flink
     run_command("docker exec -d jobmanager flink run -py /tmp/query.py --pyFiles /tmp/llm_call.py /tmp/config.json")
     
     # Wait to ensure that the job was submitted (high waiting time due to warmup frame sending)
     time.sleep(30)
     # Get the Job ID
+    
     JOB_ID = subprocess.check_output(f"""docker exec jobmanager flink list | awk -F' : ' -v job="{job_name}" '$3 ~ ("^" job " \\\\(") {{ print $2 }}'""", shell=True, text=True).strip()
+    
     logging.info(f"Job \"{job_name}\" was submitted with Job ID {JOB_ID}")
     
-    
+ 
     # Start polling messages
     idle_timeout = 20
     last_message_time = time.time()

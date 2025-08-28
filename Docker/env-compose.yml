@@ -26,6 +26,8 @@ services:
     image: pyflink
     container_name: taskmanager
     hostname: taskmanager
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - jobmanager
     command: taskmanager
@@ -34,9 +36,10 @@ services:
         FLINK_PROPERTIES=
         jobmanager.rpc.address: jobmanager
         taskmanager.numberOfTaskSlots: 6 
-        taskmanager.memory.process.size: 2048m
+        taskmanager.memory.process.size: 2048m 
         taskmanager.memory.task.off-heap.size: 128m
         taskmanager.memory.framework.off-heap.size: 128m
+      - OLLAMA_HOST=http://host.docker.internal:11434
     deploy:
       replicas: 1
 

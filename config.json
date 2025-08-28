@@ -7,8 +7,8 @@
     },
 
     "LLM" : {
-        "model_name" : "Test",
-        "model_version" : "Random"
+        "model_name" : "llava",
+        "model_version" : "latest"
     },
     "Topics" : {
         "Running Example" : {
