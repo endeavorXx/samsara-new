@@ -1,22 +1,21 @@
 {
-    "Run Topic" : "Running Example", 
-    "System" : {
-        "input_fps" : 20,
-        "window_size" : 10,
-        "skip_amount" : 10
-    },
-
-    "LLM" : {
-        "model_name" : "llava",
-        "model_version" : "latest"
-    },
-    "Topics" : {
-        "Running Example" : {
-            "kafka_topic" : "tollbooth_video",
-            "video_sender" : "Topics/Running_Example/Data/send_video_red.py",
-            "Queries" : {
-                "Stolen Red Cars Physical" : "Topics/Running_Example/Queries/Query_Stolen_Red_Cars/query_stolen_red_cars_physical.py"
-            }
-        }
-    }
+	"run_topic": "running_example",
+	"system": {
+		"input_fps": 20,
+		"window_size": 10,
+		"skip_amount": 10
+	},
+	"LLM": {
+		"model_name": "llava",
+		"model_version": "latest"
+	},
+	"topics": {
+		"running_example": {
+			"kafka_topic": "tollbooth_video",
+			"video_sender": "topics/running_example/data/send_video_red.py",
+			"queries": {
+				"stolen_red_cars_physical": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_physical.py"
+			}
+		}
+	}
 }

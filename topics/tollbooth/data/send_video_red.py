@@ -3,11 +3,12 @@ import cv2 as cv
 import base64
 import time
 import ujson
-import pandas as pd
 import argparse
 
 from kafka import KafkaProducer
 
+
+import subprocess
 
 parser=argparse.ArgumentParser()
 parser.add_argument("--topic")
@@ -17,10 +18,9 @@ args=parser.parse_args()
 topic = args.topic
 fps = int(args.fps)
 
-
 producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
 
-video_path = "Topics/Volleyball/Data/0/0"
+video_path = "topics/tollbooth/data/cars-me/04/out_04"
 
 def send_message(key, value):
     producer.send(
@@ -29,7 +29,12 @@ def send_message(key, value):
         value=value
     )
 
-annotations_df = pd.read_csv(f"{video_path}_annotations.csv")
+annotations = []
+
+with open(f"{video_path}.csv", "r") as af:
+    for line in af.readlines():
+        annotations.append(line.rstrip().split(","))
+
 
 cap = cv.VideoCapture(f"{video_path}.mp4")
 
@@ -45,16 +50,15 @@ while cap.isOpened() and frame_id < 100:
     _, buffer = cv.imencode('.jpg', frame)
     image_encoded = base64.b64encode(buffer)
 
-    annotation = annotations_df.iloc[frame_id]
+    annotation = annotations[frame_id]
 
     send_message(
         frame_id,
         ujson.dumps({    
             "frame" : image_encoded.decode(),
-            "actions" : [
-                [a.strip().strip("\'") for a in annotation["actions_left"].replace("[", "").replace("]", "").split(",")], 
-                [a.strip().strip("\'") for a in annotation["actions_right"].replace("[", "").replace("]", "").split(",")]
-                ],
+            "plate" : annotation[0],
+            "brand" : annotation[1],
+            "color" : annotation[2],
             "sent" : time.time(),
             "timestamp" : time.time_ns() // 1_000_000
         }).encode()

@@ -9,9 +9,10 @@ import requests
 import random
 import datetime
 import ujson
-from ultralytics import YOLO
+
 import numpy as np
 import cv2 as cv
+
 from pyflink.common import Encoder, Types, Time, WatermarkStrategy, Duration
 from pyflink.common.serialization import SimpleStringSchema
 from pyflink.common.watermark_strategy import TimestampAssigner
@@ -23,20 +24,18 @@ from pyflink.datastream.functions import MapFunction, ReduceFunction, ProcessWin
 from pyflink.datastream.window import TumblingEventTimeWindows, TumblingProcessingTimeWindows
 
 from llm_call import prompt_llm
-from helper_functions import *
 
-with open('/tmp/config.json') as f:
+with open('./config.json') as f:
     config = ujson.load(f)
 
-FPS = config["System"]["input_fps"]
-WINDOW_SIZE = config["System"]["window_size"]
-SKIP_AMOUNT = config["System"]["skip_amount"]
+FPS = config["system"]["input_fps"]
+WINDOW_SIZE = config["system"]["window_size"]
+SKIP_AMOUNT = config["system"]["skip_amount"]
 SKIP_COUNTDOWN = -1
 
 LLM = config["LLM"]["model_name"]
 LLM_VERSION = config["LLM"]["model_version"]
 
-YOLO_MODEL = YOLO("yolo11n.pt")
 
 ### MAP FUNCTIONS #########
 class MapDecodeStream(MapFunction):
@@ -62,76 +61,35 @@ class MapDecodeStream(MapFunction):
             "in" : time.time_ns()//1_000_000
         }
 
+""" Logical Optimization: We move color filter before the extraction. 
+    The implementation will not help performance-wise right now, as we just add the color filter in the same LLM call of the extraction.
+    We expect performances to be the same. However, modifying the logical plan allows us to choose a more suitable operator during the 
+    operator selection phase of the physical optimization.
 """
-At the end of this function, data["car_presence"] can contain:
-- "YES" if a car was detected
-- "NO" if a car was not detected
-- "SKIPPED" if we are in the middle of a skipping phase, and the image was not checked
-"""
-class MapYOLODetection(MapFunction):
-    def map(self, data): 
-
-        global YOLO_MODEL #should avoid reloading the model every time
-        global SKIP_AMOUNT
-        global SKIP_COUNTDOWN
-        
-        VEHICLE_CLASSES = ["car", "truck", "bus"] 
-        data["car_presence"] = "" #Is there a car in the image?
-        
-
-        if SKIP_COUNTDOWN > 0:
-            SKIP_COUNTDOWN -= 1
-            data["car_presence"] = "SKIPPED" #We are skipping, but a car might be there
-            data["image"] = "" #We do not need anymore the image
-
-        else: 
-            results = YOLO_MODEL(data["image"], verbose=False)            
-            result = results[0] # One image processed -> max 1 answer from YOLO
-
-            car_box = False
-
-            for box in result.boxes:
-                class_id = int(box.cls[0])
-                label = result.names[class_id]
-
-                if label.lower() in VEHICLE_CLASSES:
-                    x1, y1, x2, y2 = map(int, box.xyxy[0].tolist())
-                    car_box = True
-                    data["car_presence"] = "YES"
-                    data["image"] = data["image"][y1:y2, x1:x2] #crop image based on YOLO boxes
-                    #cv.imwrite(f"{data['frame_id']}.jpg", data['image']) # FOR DEBUG PURPOSES
-                    #stop after finding a car, max 1 per image
-                    break 
-            
-            if car_box == False: #we did not detect a car            
-                SKIP_COUNTDOWN = SKIP_AMOUNT
-                data["car_presence"] = "NO" # We start skipping because no car was detected
-                data["image"] = "" #We do not need anymore the image
- 
-        return data
-
 class MapLLMExtraction(MapFunction): 
     def __init__(self, prompt):
         self.prompt = prompt
 
     def map(self, data):
 
-        global SKIP_AMOUNT
-        global SKIP_COUNTDOWN
         global LLM
         global LLM_VERSION
-    
+        global SKIP_AMOUNT
+        global SKIP_COUNTDOWN
+
         answer = ""
         llm = ""
 
-        start = time.time_ns()//1_000_000
+        start = time.time()//1_000_000
 
-        if data["car_presence"] != "YES" or data["car_color"] != "RED":
+        if SKIP_COUNTDOWN > 0:
+            answer = "SKIPPED"
             llm = "NO CALL"
-
+            SKIP_COUNTDOWN -= 1
+ 
         else:
             if LLM == "Test" and LLM_VERSION == "Random":
-                choices = ("ABC", "QRF6J24", "plate")
+                choices = ("RED ABC", "BLACK QRF6J24", "SKIP", "FILTER")
                 answer = choices[np.random.randint(len(choices), size=1)[0]]
                 llm = "test"
                 time.sleep(0.25)        
@@ -140,35 +98,61 @@ class MapLLMExtraction(MapFunction):
                 llm = LLM+"-"+LLM_VERSION
                 answer = prompt_llm(llm, data["image"],self.prompt)
 
-        end = time.time_ns()//1_000_000
+        end = time.time()//1_000_000
       
         """
             Possible answers of the LLM:
+                - Both the car color and the plate were visible: answer should contain a string with car color and license plate
+                  separated by a whitespace;
+                - When color is not visible: instead of the color, return the string "color"
                 - When plate is not totally not visible (we accept partial plates): return the string "plate"
-                - When plate is visible, return it (even partial)
+                - When no car is visible: return the string "skip"
         """
 
         data["llm_time"] = end-start
         data["llm"] = llm
         data["error"] = False #Check if answer was invalid
         data["error_reason"] = "" #Why answer was invalid
+        data["car_presence"] = "" #Is there a car in the image?
+        data["car_color"] = "" #Color of the car
         data["car_plate"] = "" #Plate of the car
-        answer = answer.upper().split()
-        if len(answer) > 1:
-            data["error"] = True 
-            data["error_reason"] = "LLM answered with too many words. Answer was: "+''.join(answer)
 
+        split_answer = answer.upper().split()
+        if len(split_answer) == 1:
             """
         Three possibilities:  
-            - Answer is "plate": the license plate is not visible
-            - Answer is a string containing the plate
-            - Answer is empty because no car or wrong color were detected
+            - Answer is "skip": We need to start skipping (set the countdown).
+            - Answer is "skipped": We are already skipping.
+            - Answer is "filter": the car was not recognized as red.
+
             """
-        elif len(answer) == 0:
-            data["car_plate"] = ""
-        else:
-            data["car_plate"] = answer[0]
-            data["image"] = "" #remove the image as it is not needed
+            if split_answer[0] == "SKIP":
+                data["car_presence"] = "NO"
+                SKIP_COUNTDOWN = SKIP_AMOUNT
+
+            elif split_answer[0] == "SKIPPED": #We are already skipping
+                data["car_presence"] = "SKIPPED"
+
+            elif split_answer[0] == "FILTER":
+                data["car_presence"] = "YES"
+                data["car_color"] = "OTHER"
+
+            else: #Answer is not valid
+                data["error"] = True 
+                data["error_reason"] = "LLM answered with a single word != from the possible alternatives (skip, skipped or filter)"
+
+
+        elif len(split_answer) == 2:
+            #color should be the first element, plate the second. We will check at the end if the answers make sense
+            data["car_presence"] = "YES"
+            data["car_color"] = split_answer[0] #THIS SHOULD BE BLACK! Otherwise the LLM answer is not valid (if the car is not black, the answer must be "FILTER")
+            data["car_plate"] = split_answer[1]
+
+        else: #any other case is an error
+            data["error"] = True
+            data["error_reason"] = "LLM answer is longer than 2 words"
+            
+        data["image"] = "" #remove the image as it is not needed
 
         return data
 
@@ -176,7 +160,7 @@ class MapLLMExtraction(MapFunction):
 class MapResizeImage(MapFunction):
     def map(self, data):
 
-        data["image"] = cv.resize(data["image"], (640, 640), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings 
+        data["image"] = cv.resize(data["image"], (640, 640), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings in the future
         return data
 
 class MapCropImage(MapFunction):
@@ -191,56 +175,6 @@ class MapCropImage(MapFunction):
     def map(self, data):
 
         data["image"] = data["image"][self.y_start:self.y_end, self.x_start:self.x_end] 
-
-        return data
-
-"""
-This function should become a filter in the future. Right now we use a map to forward the color 
-to obtain the ground truth.
-At the end of this function, data["car_color"] can contain:
-- "NO" or "SKIPPED" if a car was not detected/the frame was skipped (we do not even run the color check in these cases).
-- "OTHER" if the detected color is not red.
-- "RED" if the color detected is red.
-"""
-class MapColorFilter(MapFunction):
-
-    def map(self, data):
-
-        start = time.time_ns()//1_000_000
-
-        if data["car_presence"] != "YES":
-            data["car_color"] = data["car_presence"]
-
-        else:
-            
-            img_hsv = cv.cvtColor(data["image"], cv.COLOR_BGR2HSV)
-            lower_red1 = np.array([0, 30, 30])
-            upper_red1 = np.array([10, 255, 255])
-            lower_red2 = np.array([170, 30, 30])
-            upper_red2 = np.array([180, 255, 255])
-
-            # Create masks
-            mask1 = cv.inRange(img_hsv, lower_red1, upper_red1)
-            mask2 = cv.inRange(img_hsv, lower_red2, upper_red2)
-            mask_red = mask1 | mask2
-
-            # Count red pixels
-            red_pixels = cv.countNonZero(mask_red)
-            total_pixels = data["image"].shape[0] * data["image"].shape[1]
-            red_ratio = red_pixels / total_pixels
-
-
-            if red_ratio > 0.3: #Play with this parameter if needed..
-                data["car_color"] = "RED"
-            else:
-                data["car_color"] = "OTHER"
-            
-        data["car_color"] = data["car_color"].upper()
-        end = time.time_ns()//1_000_000
-        if data["car_color"] != "RED":
-            data["image"] = "" #If the car is not red we do not send the image forward
-
-        data["color_inference_time"] = end-start
 
         return data
 
@@ -268,19 +202,19 @@ class PlateFilter(FilterFunction):
             Possible variable states are:
                 data["error"] = True/False 
                 data["error_reason"] = empty string if error False, otherwise contains error reason
-                data["car_presence"] = YES/NO 
-                data["car_color"] = string "filter" if the car is not red. Otherwise string "red"
+                data["car_presence"] = YES/NO/SKIPPED 
+                data["car_color"] = string "filter" if the car is not black. Otherwise string "black"
                 data["car_plate"] = real license plate (even partial) or string "plate" if plate was not present
 
         """
 
 class MapAddMetrics(MapFunction):
     def map(self, data):
- 
+
 
         result = {}
 
-        result["Query"] = "Query: Running Example Physical"
+        result["Query"] = "stolen_red_cars_logical"
         result["LLM"] = data["llm"] 
 
         result["Error"] = data["error"]
@@ -292,8 +226,7 @@ class MapAddMetrics(MapFunction):
 
         result["Sent"] = data["sent"]
 
-        result["Color Filter time"] = data["color_inference_time"]
-        result["Frame Latency"] = time.time_ns()//1_000_000 - data["in"]
+        result["Frame Latency"] = time.time()//1_000_000 - data["in"]
         result["LLM Latency"] = data["llm_time"]
 
 
@@ -304,8 +237,10 @@ class MapAddMetrics(MapFunction):
 
 env = StreamExecutionEnvironment.get_execution_environment()
 
+env.add_jars("file:///opt/flink/lib/flink-connector-kafka-3.4.0-1.20.jar", "file:///opt/flink/lib/kafka-clients-3.4.0.jar")
+
 prompt_extraction = """
-Analyze the image and follow these rules: Extract the license plate of the car in the image. If any part of it is readable, return it as a string; if not readable at all, return the string "plate". Output exactly a single final string with no punctuation. Do not add any extra text or explanation. Here are three examples of valid outputs (do not copy, take as an example): ABC1234 plate SMG.
+Analyze the image and follow these rules: If no car is visible, return the string "skip" and stop. If a car is visible, determine its color and license plate. For color: if the color of the car is black, return the string "black". Otherwise, return the string "filter". For license plate: if any part of it is readable, return it as a string; if not readable, return the string "plate". Output exactly a single final string with both results from the color analysis and license plate analysis, with a single space between them and no punctuation. Do not add any extra text or explanation. Examples of valid outputs (do not copy, take as an example): filter, ABC1234; black, plate; black, SMG.
 """
 car_color = "RED"
 car_plate_pattern= "ABC"
@@ -316,7 +251,6 @@ kafka_source = KafkaSource.builder()\
     .set_topics("tollbooth_video")\
     .set_value_only_deserializer(SimpleStringSchema())\
     .build()
-
 
 watermark_strategy = WatermarkStrategy.for_monotonous_timestamps().with_timestamp_assigner(lambda event, _ : ujson.loads(event)["timestamp"])
 
@@ -329,26 +263,22 @@ decoded_video_stream = video_stream.map(MapDecodeStream())
 cropped = decoded_video_stream.map(MapCropImage(310, 920, 120, 650)) #semantic cropping: we know the cars will always pass in a given square: crop around that part
 
 downsampled = cropped.map(MapResizeImage())
+# SEND FRAME TO LLM ###
 
-object_detection = downsampled.map(MapYOLODetection())
-
-color_detection = object_detection.map(MapColorFilter())
-
-llm_answer_extract = color_detection.map(MapLLMExtraction(prompt_extraction))
+llm_answer_extract = cropped.map(MapLLMExtraction(prompt_extraction))
 
 filtered_stream = llm_answer_extract.filter(PlateFilter(car_plate_pattern))
 
 result_stream = filtered_stream.map(MapAddMetrics())
 
-
 kafka_sink = KafkaSink.builder() \
                       .set_bootstrap_servers("kafka:9093") \
                       .set_record_serializer(KafkaRecordSerializationSchema.builder()
-                                                                           .set_topic("running_example_stolen_red_cars_physical")
+                                                                           .set_topic("stolen_red_cars_logical")
                                                                            .set_value_serialization_schema(SimpleStringSchema())
                                                                            .build()) \
                       .build()
 
 result_stream.map(lambda x : ujson.dumps(x)).map(lambda x: x, Types.STRING()).sink_to(kafka_sink)
 
-env.execute("Running Example - Stolen Red Cars Physical")
+env.execute("stolen_red_cars_logical")

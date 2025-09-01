@@ -38,15 +38,15 @@ def run_command(command : str):
 with open('config.json') as f:
     config = ujson.load(f)
 
-TOPIC = config["Run Topic"]
+TOPIC = config["run_topic"]
 
 # Create folder for results + logging
 LLM = config["LLM"]["model_name"]
 LLM_VERSION = config["LLM"]["model_version"]
-WINDOW_SIZE = config["System"]["window_size"]
-SKIP_AMOUNT = config["System"]["skip_amount"]
+WINDOW_SIZE = config["system"]["window_size"]
+SKIP_AMOUNT = config["system"]["skip_amount"]
 
-SAVE_PATH = f"Results/{LLM}/{LLM_VERSION}/{TOPIC}/{WINDOW_SIZE}_{SKIP_AMOUNT}/{datetime.now().strftime('%Y_%m_%d_%H_%M_%S')}"
+SAVE_PATH = f"results/{LLM}/{LLM_VERSION}/{TOPIC}/{WINDOW_SIZE}_{SKIP_AMOUNT}/{datetime.now().strftime('%Y_%m_%d_%H_%M_%S')}"
 
 Path(SAVE_PATH).mkdir(parents=True, exist_ok=True)
 
@@ -68,29 +68,28 @@ run_command("docker cp yolo11n.pt jobmanager:/tmp/yolo11n.pt")
 
 
 # Create the kafka topic (if not existent)
-KAFKA_TOPIC = config["Topics"][TOPIC]["kafka_topic"]
+KAFKA_TOPIC = config["topics"][TOPIC]["kafka_topic"]
 
 run_command(f"docker exec -it docker-kafka-1 kafka-topics.sh --create --topic {KAFKA_TOPIC} --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1 --if-not-exists")
 
 # Send the video
-FPS = config["System"]["input_fps"]
-VIDEO_SENDER = config["Topics"][TOPIC]["video_sender"]
+FPS = config["system"]["input_fps"]
+VIDEO_SENDER = config["topics"][TOPIC]["video_sender"]
 
 run_command(f"python3 {VIDEO_SENDER} --topic {KAFKA_TOPIC} --fps {FPS}")
 
 # Query Name (Job Name) : Query Path
-QUERIES = config["Topics"][TOPIC]["Queries"]
+QUERIES = config["topics"][TOPIC]["queries"]
 
 logging.info("")
 
 for query_name, query_path in QUERIES.items():
-    job_name = f"{TOPIC} - {query_name}"
 
-    logger.info(f'Listening on: {job_name.replace(" - ", " ").replace(" ", "_").lower()}')
+    logger.info(f'Listening on: {query_name}')
 
     # Create the kafka consumer
     consumer = KafkaConsumer(
-        job_name.replace(" - ", " ").replace(" ", "_").lower(),
+        query_name, 
         bootstrap_servers="localhost:9092",  # Kafka broker address
         auto_offset_reset="earliest",  # Start reading from the beginning
         group_id=None,  # Consumer group ID
@@ -107,9 +106,9 @@ for query_name, query_path in QUERIES.items():
     time.sleep(30)
     # Get the Job ID
     
-    JOB_ID = subprocess.check_output(f"""docker exec jobmanager flink list | awk -F' : ' -v job="{job_name}" '$3 ~ ("^" job " \\\\(") {{ print $2 }}'""", shell=True, text=True).strip()
+    JOB_ID = subprocess.check_output(f"""docker exec jobmanager flink list | awk -F' : ' -v job="{query_name}" '$3 ~ ("^" job " \\\\(") {{ print $2 }}'""", shell=True, text=True).strip()
     
-    logging.info(f"Job \"{job_name}\" was submitted with Job ID {JOB_ID}")
+    logging.info(f"Job \"{query_name}\" was submitted with Job ID {JOB_ID}")
     
  
     # Start polling messages
@@ -117,7 +116,7 @@ for query_name, query_path in QUERIES.items():
     last_message_time = time.time()
     received_messages = 0
 
-    out = open(f"{SAVE_PATH}/{query_name.replace(' ', '_').lower()}.txt", "w")
+    out = open(f"{SAVE_PATH}/{query_name}.txt", "w")
 
     while True:
         msg_pack = consumer.poll(timeout_ms=1000)
