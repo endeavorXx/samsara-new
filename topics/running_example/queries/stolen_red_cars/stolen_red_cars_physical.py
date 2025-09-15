@@ -25,7 +25,7 @@ from pyflink.datastream.window import TumblingEventTimeWindows, TumblingProcessi
 from llm_call import prompt_llm
 from helper_functions import *
 
-with open('/tmp/config.json') as f:
+with open('./config.json') as f:
     config = ujson.load(f)
 
 FPS = config["system"]["input_fps"]
@@ -311,7 +311,7 @@ car_color = "RED"
 car_plate_pattern= "ABC"
 
 kafka_source = KafkaSource.builder()\
-    .set_bootstrap_servers("kafka:9093")\
+    .set_bootstrap_servers("localhost:9092")\
     .set_group_id("tollbooth")\
     .set_topics("tollbooth_video")\
     .set_value_only_deserializer(SimpleStringSchema())\
@@ -342,7 +342,7 @@ result_stream = filtered_stream.map(MapAddMetrics())
 
 
 kafka_sink = KafkaSink.builder() \
-                      .set_bootstrap_servers("kafka:9093") \
+                      .set_bootstrap_servers("localhost:9092") \
                       .set_record_serializer(KafkaRecordSerializationSchema.builder()
                                                                            .set_topic("stolen_red_cars_physical")
                                                                            .set_value_serialization_schema(SimpleStringSchema())

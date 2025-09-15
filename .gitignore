@@ -13,3 +13,7 @@ venv.bak/
 
 # MAC Stuff
 *.DS_Store
+
+environment/*
+results/*
+nohup.out

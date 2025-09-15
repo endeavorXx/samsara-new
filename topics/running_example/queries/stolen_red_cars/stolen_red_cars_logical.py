@@ -237,7 +237,7 @@ class MapAddMetrics(MapFunction):
 
 env = StreamExecutionEnvironment.get_execution_environment()
 
-env.add_jars("file:///opt/flink/lib/flink-connector-kafka-3.4.0-1.20.jar", "file:///opt/flink/lib/kafka-clients-3.4.0.jar")
+#env.add_jars("file:///opt/flink/lib/flink-connector-kafka-3.4.0-1.20.jar", "file:///opt/flink/lib/kafka-clients-3.4.0.jar")
 
 prompt_extraction = """
 Analyze the image and follow these rules: If no car is visible, return the string "skip" and stop. If a car is visible, determine its color and license plate. For color: if the color of the car is black, return the string "black". Otherwise, return the string "filter". For license plate: if any part of it is readable, return it as a string; if not readable, return the string "plate". Output exactly a single final string with both results from the color analysis and license plate analysis, with a single space between them and no punctuation. Do not add any extra text or explanation. Examples of valid outputs (do not copy, take as an example): filter, ABC1234; black, plate; black, SMG.
@@ -246,7 +246,7 @@ car_color = "RED"
 car_plate_pattern= "ABC"
 
 kafka_source = KafkaSource.builder()\
-    .set_bootstrap_servers("kafka:9093")\
+    .set_bootstrap_servers("localhost:9092")\
     .set_group_id("tollbooth")\
     .set_topics("tollbooth_video")\
     .set_value_only_deserializer(SimpleStringSchema())\
@@ -272,7 +272,7 @@ filtered_stream = llm_answer_extract.filter(PlateFilter(car_plate_pattern))
 result_stream = filtered_stream.map(MapAddMetrics())
 
 kafka_sink = KafkaSink.builder() \
-                      .set_bootstrap_servers("kafka:9093") \
+                      .set_bootstrap_servers("localhost:9092") \
                       .set_record_serializer(KafkaRecordSerializationSchema.builder()
                                                                            .set_topic("stolen_red_cars_logical")
                                                                            .set_value_serialization_schema(SimpleStringSchema())
