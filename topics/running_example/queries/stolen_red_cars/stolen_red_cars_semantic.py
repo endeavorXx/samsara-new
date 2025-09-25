@@ -33,8 +33,7 @@ WINDOW_SIZE = config["system"]["window_size"]
 SKIP_AMOUNT = config["system"]["skip_amount"]
 SKIP_COUNTDOWN = -1
 
-LLM = config["LLM"]["model_name"]
-LLM_VERSION = config["LLM"]["model_version"]
+LLM = config["LLM"]
 
 
 
@@ -59,7 +58,7 @@ class MapDecodeStream(MapFunction):
                 "color": decoded_data["color"].upper()
             },
             "sent" : decoded_data["sent"],
-            "in" : time.time()//1_000_000
+            "in" : time.time()
         }
 
 #Semantic optimization: we skip frames here
@@ -71,14 +70,13 @@ class MapLLMExtraction(MapFunction):
     def map(self, data):
 
         global LLM
-        global LLM_VERSION
         global SKIP_AMOUNT
         global SKIP_COUNTDOWN
 
         answer = ""
         llm = ""
 
-        start = time.time()//1_000_000
+        start = time.time()
 
         if SKIP_COUNTDOWN > 0:
             answer = "SKIPPED"
@@ -86,17 +84,17 @@ class MapLLMExtraction(MapFunction):
             SKIP_COUNTDOWN -= 1
  
         else:
-            if LLM == "Test" and LLM_VERSION == "Random":
+            if LLM == "Test":
                 choices = ("RED ABC", "BLACK QRF6J24", "SKIP")
                 answer = choices[np.random.randint(len(choices), size=1)[0]]
                 llm = "test"
                 time.sleep(0.25)        
 
             else:
-                llm = LLM+"-"+LLM_VERSION
+                llm = LLM
                 answer = prompt_llm(llm, data["image"],self.prompt)
 
-        end = time.time()//1_000_000
+        end = time.time()
       
         """
             Possible answers of the LLM:
@@ -213,7 +211,7 @@ class MapAddMetrics(MapFunction):
         result["Ground Truth"] = data["annotation"]
 
         result["Sent"] = data["sent"]
-        result["Frame Latency"] = time.time()//1_000_000 - data["in"]
+        result["Frame Latency"] = time.time() - data["in"]
         result["LLM Latency"] = data["llm_time"]
 
 
@@ -257,7 +255,6 @@ llm_answer_extract = cropped.map(MapLLMExtraction(prompt_extraction))
 filtered_stream = llm_answer_extract.filter(ColorAndPlateFilter(car_color, car_plate_pattern))
 
 result_stream = filtered_stream.map(MapAddMetrics())
-
 
 
 result_stream = llm_answer_extract.map(MapAddMetrics())

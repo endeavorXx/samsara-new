@@ -33,8 +33,7 @@ WINDOW_SIZE = config["system"]["window_size"]
 SKIP_AMOUNT = config["system"]["skip_amount"]
 SKIP_COUNTDOWN = -1
 
-LLM = config["LLM"]["model_name"]
-LLM_VERSION = config["LLM"]["model_version"]
+LLM = config["LLM"]
 
 YOLO_MODEL = YOLO("yolo11n.pt")
 
@@ -59,7 +58,7 @@ class MapDecodeStream(MapFunction):
                 "color": decoded_data["color"].upper()
             },
             "sent" : decoded_data["sent"],
-            "in" : time.time_ns()//1_000_000
+            "in" : time.time()
         }
 
 """
@@ -119,28 +118,27 @@ class MapLLMExtraction(MapFunction):
         global SKIP_AMOUNT
         global SKIP_COUNTDOWN
         global LLM
-        global LLM_VERSION
     
         answer = ""
         llm = ""
 
-        start = time.time_ns()//1_000_000
+        start = time.time()
 
         if data["car_presence"] != "YES" or data["car_color"] != "RED":
             llm = "NO CALL"
 
         else:
-            if LLM == "Test" and LLM_VERSION == "Random":
+            if LLM == "Test":
                 choices = ("ABC", "QRF6J24", "plate")
                 answer = choices[np.random.randint(len(choices), size=1)[0]]
                 llm = "test"
                 time.sleep(0.25)        
 
             else:
-                llm = LLM+"-"+LLM_VERSION
+                llm = LLM
                 answer = prompt_llm(llm, data["image"],self.prompt)
 
-        end = time.time_ns()//1_000_000
+        end = time.time()
       
         """
             Possible answers of the LLM:
@@ -206,7 +204,7 @@ class MapColorFilter(MapFunction):
 
     def map(self, data):
 
-        start = time.time_ns()//1_000_000
+        start = time.time()
 
         if data["car_presence"] != "YES":
             data["car_color"] = data["car_presence"]
@@ -236,7 +234,7 @@ class MapColorFilter(MapFunction):
                 data["car_color"] = "OTHER"
             
         data["car_color"] = data["car_color"].upper()
-        end = time.time_ns()//1_000_000
+        end = time.time()
         if data["car_color"] != "RED":
             data["image"] = "" #If the car is not red we do not send the image forward
 
@@ -293,7 +291,7 @@ class MapAddMetrics(MapFunction):
         result["Sent"] = data["sent"]
 
         result["Color Filter time"] = data["color_inference_time"]
-        result["Frame Latency"] = time.time_ns()//1_000_000 - data["in"]
+        result["Frame Latency"] = time.time() - data["in"]
         result["LLM Latency"] = data["llm_time"]
 
 

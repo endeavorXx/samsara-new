@@ -31,7 +31,7 @@ consumer = KafkaConsumer(
     )
 
 # Start polling messages
-idle_timeout = 10
+idle_timeout = 180
 last_message_time = time.time()
 received_messages = 0
 
@@ -48,8 +48,11 @@ while True:
 
                 received_messages += 1
                 last_message_time = time.time()
+                print(f"Received {received_messages} messages.", end="\r")
     else:
         if time.time() - last_message_time > idle_timeout:
-            logging.info(f"Last message received {idle_timeout/60} minutes ago. Exiting.")
-            logging.info(f"Received {received_messages} messages.")
+            print(f"Received {received_messages} messages.")
+            print(f"Last message received {idle_timeout/60} minutes ago. Exiting.")
             break
+
+print(f"Received {received_messages} messages.")

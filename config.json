@@ -5,19 +5,16 @@
 		"window_size": 10,
 		"skip_amount": 10
 	},
-	"LLM": {
-		"model_name": "Test",
-		"model_version": "Random"
-	},
+	"LLM": "Qwen2.5-VL-3B-Instruct",
 	"topics": {
 		"running_example": {
 			"kafka_topic": "tollbooth_video",
 			"video_sender": "topics/running_example/data/send_video_red.py",
 			"queries": {
 				"stolen_red_cars_naive": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_naive.py",
-				"stolen_red_cars_semantic": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_semantic.py",
 				"stolen_red_cars_logical": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_logical.py",
-				"stolen_red_cars_physical": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_physical.py"
+				"stolen_red_cars_physical": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_physical.py",
+				"stolen_red_cars_semantic": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_semantic.py"
 			}
 		}
 	}

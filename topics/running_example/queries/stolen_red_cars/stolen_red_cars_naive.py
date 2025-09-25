@@ -29,8 +29,7 @@ with open('./config.json') as f:
     config = ujson.load(f)
 
 FPS = config["system"]["input_fps"]
-LLM = config["LLM"]["model_name"]
-LLM_VERSION = config["LLM"]["model_version"]
+LLM = config["LLM"]
 
 
 
@@ -55,7 +54,7 @@ class MapDecodeStream(MapFunction):
                 "color": decoded_data["color"].upper()
             },
             "sent" : decoded_data["sent"],
-            "in" : time.time_ns()//1_000_000
+            "in" : time.time()
         }
 
 class MapLLMExtraction(MapFunction):
@@ -66,20 +65,19 @@ class MapLLMExtraction(MapFunction):
     def map(self, data):
 
         global LLM
-        global LLM_VERSION
         start = time.time()
 
-        if LLM == "Test" and LLM_VERSION == "Random":
+        if LLM == "Test":
             choices = ("RED ABC", "BLACK QRF6J24")
             answer = choices[np.random.randint(len(choices), size=1)[0]]
             llm = "test"
             time.sleep(0.25)        
 
         else:
-            llm = LLM+"-"+LLM_VERSION
+            llm = LLM
             answer = prompt_llm(llm, data["image"],self.prompt)
 
-        end = time.time()//1_000_000 
+        end = time.time()
       
         """
             Possible answers of the LLM:
@@ -90,6 +88,7 @@ class MapLLMExtraction(MapFunction):
                 - When no car is visible: return the string "empty"
         """
 
+        data["answer"] = answer
         data["llm_time"] = end-start
         data["llm"] = llm
         data["error"] = False #Check if answer was invalid
@@ -164,13 +163,14 @@ class MapAddMetrics(MapFunction):
         result["Error"] = data["error"]
         result["Error_reason"] = data["error_reason"]
 
+        result["Answer"] = data["answer"]
         result["Result"] = {"plate": data["car_plate"], "brand":"", "color": data["car_color"]}        
         result["Car Presence"] = data["car_presence"]
         result["Ground Truth"] = data["annotation"]
 
         result["Sent"] = data["sent"]
 
-        result["Frame Latency"] = time.time_ns()//1_000_000 - data["in"]
+        result["Frame Latency"] = time.time() - data["in"]
         result["LLM Latency"] = data["llm_time"]
 
 

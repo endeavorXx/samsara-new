@@ -20,8 +20,7 @@ WINDOW_SIZE=$(jq -r '.system.window_size' "$CONFIG")
 SKIP_AMOUNT=$(jq -r '.system.skip_amount' "$CONFIG")
 
 # LLM config
-LLM=$(jq -r '.LLM.model_name' "$CONFIG")
-LLM_VERSION=$(jq -r '.LLM.model_version' "$CONFIG")
+LLM=$(jq -r '.LLM' "$CONFIG")
 
 #Topic Config
 KAFKA_TOPIC=$(jq -r ".topics.$RUN_TOPIC.kafka_topic" "$CONFIG")
@@ -29,7 +28,7 @@ VIDEO_SENDER=$(jq -r ".topics.$RUN_TOPIC.video_sender" "$CONFIG")
 
 QUERY_NAME="stolen_red_cars_naive"
 
-SAVE_PATH="results/$LLM/$LLM_VERSION/$RUN_TOPIC/$WINDOW_SIZE/$SKIP_AMOUNT/$(date +'%Y_%m_%d_%H_%M_%S')"
+SAVE_PATH="results/$LLM/$RUN_TOPIC/$WINDOW_SIZE-$SKIP_AMOUNT/$(date +'%Y_%m_%d_%H_%M_%S')"
 mkdir -p "$SAVE_PATH"
 
 echo "+---------- CONFIG ----------+"
@@ -41,7 +40,6 @@ echo "Window Size: $WINDOW_SIZE"
 echo "Skip Amount: $SKIP_AMOUNT"
 echo
 echo "LLM: $LLM"
-echo "LLM Version: $LLM_VERSION"
 echo
 echo "Kafka Topic: $KAFKA_TOPIC"
 echo "Video Sender: $VIDEO_SENDER"
@@ -101,9 +99,6 @@ echo "Creating topic '$KAFKA_TOPIC'."
         --bootstrap-server localhost:9092 \
         --partitions 1 --replication-factor 1 --if-not-exists
 
-# Start Flink cluster
-echo 
-"$ENV_DIR/flink-1.20.1/bin/start-cluster.sh"
 
 # Send video frames to topic
 echo 
@@ -130,14 +125,20 @@ for QUERY in "${!QUERIES[@]}"; do
     echo
     echo "Processing query: $QUERY - ${QUERIES[$QUERY]}."
 
+    # Start Flink cluster
+    echo
+    "$ENV_DIR/flink-1.20.1/bin/start-cluster.sh"
+
+    sleep 30
+
     nohup "$ENV_DIR/flink-1.20.1/bin/flink" run -d \
         -py "$CURRENT_DIR/${QUERIES[$QUERY]}" \
-        --pyFiles $CURRENT_DIR/llm_call.py,$CURRENT_DIR/helper_functions.py,$CURRENT_DIR/yolo11n.pt,$CURRENT_DIR/config.json
+        --pyFiles llm_call.py,helper_functions.py,yolo11n.pt,config.json
 
     echo "Waiting for the Flink job to be submitted."
-    
+
     JOB_ID=""
-    
+
     while [ -z "$JOB_ID" ]; do
         JOB_ID=$("$ENV_DIR/flink-1.20.1/bin/flink" list | awk -F' : ' -v job="$QUERY" '$3 ~ ("^" job " \\(") { print $2 }')
         if [ -z "$JOB_ID" ]; then
@@ -145,7 +146,7 @@ for QUERY in "${!QUERIES[@]}"; do
             sleep 5
         fi
     done
-    
+
     echo "Job submitted with Job ID: $JOB_ID"
 
     python receive_answers.py --query_name "$QUERY" --save_path "$SAVE_PATH"
@@ -153,6 +154,11 @@ for QUERY in "${!QUERIES[@]}"; do
     sleep 10
 
     "$ENV_DIR/flink-1.20.1/bin/flink" cancel $JOB_ID
+
+    # Stop Flink cluster
+    echo
+    echo "Stopping Flink cluster."
+    "$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
 
 done
 
@@ -165,11 +171,5 @@ echo
 echo "Stopping Kafka broker."
 "$ENV_DIR/kafka_2.13-4.1.0/bin/kafka-server-stop.sh"
 
-# Stop Flink cluster
 echo
-echo "Stopping Flink cluster."
-"$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
-
-
-echo 
 echo "Done."

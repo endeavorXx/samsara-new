@@ -33,8 +33,7 @@ WINDOW_SIZE = config["system"]["window_size"]
 SKIP_AMOUNT = config["system"]["skip_amount"]
 SKIP_COUNTDOWN = -1
 
-LLM = config["LLM"]["model_name"]
-LLM_VERSION = config["LLM"]["model_version"]
+LLM = config["LLM"]
 
 
 ### MAP FUNCTIONS #########
@@ -58,7 +57,7 @@ class MapDecodeStream(MapFunction):
                 "color": decoded_data["color"].upper()
             },
             "sent" : decoded_data["sent"],
-            "in" : time.time_ns()//1_000_000
+            "in" : time.time()
         }
 
 """ Logical Optimization: We move color filter before the extraction. 
@@ -73,14 +72,13 @@ class MapLLMExtraction(MapFunction):
     def map(self, data):
 
         global LLM
-        global LLM_VERSION
         global SKIP_AMOUNT
         global SKIP_COUNTDOWN
 
         answer = ""
         llm = ""
 
-        start = time.time()//1_000_000
+        start = time.time()
 
         if SKIP_COUNTDOWN > 0:
             answer = "SKIPPED"
@@ -88,17 +86,17 @@ class MapLLMExtraction(MapFunction):
             SKIP_COUNTDOWN -= 1
  
         else:
-            if LLM == "Test" and LLM_VERSION == "Random":
+            if LLM == "Test":
                 choices = ("RED ABC", "BLACK QRF6J24", "SKIP", "FILTER")
                 answer = choices[np.random.randint(len(choices), size=1)[0]]
                 llm = "test"
                 time.sleep(0.25)        
 
             else:
-                llm = LLM+"-"+LLM_VERSION
+                llm = LLM
                 answer = prompt_llm(llm, data["image"],self.prompt)
 
-        end = time.time()//1_000_000
+        end = time.time()
       
         """
             Possible answers of the LLM:
@@ -226,7 +224,7 @@ class MapAddMetrics(MapFunction):
 
         result["Sent"] = data["sent"]
 
-        result["Frame Latency"] = time.time()//1_000_000 - data["in"]
+        result["Frame Latency"] = time.time() - data["in"]
         result["LLM Latency"] = data["llm_time"]
 
 
@@ -240,7 +238,7 @@ env = StreamExecutionEnvironment.get_execution_environment()
 #env.add_jars("file:///opt/flink/lib/flink-connector-kafka-3.4.0-1.20.jar", "file:///opt/flink/lib/kafka-clients-3.4.0.jar")
 
 prompt_extraction = """
-Analyze the image and follow these rules: If no car is visible, return the string "skip" and stop. If a car is visible, determine its color and license plate. For color: if the color of the car is black, return the string "black". Otherwise, return the string "filter". For license plate: if any part of it is readable, return it as a string; if not readable, return the string "plate". Output exactly a single final string with both results from the color analysis and license plate analysis, with a single space between them and no punctuation. Do not add any extra text or explanation. Examples of valid outputs (do not copy, take as an example): filter, ABC1234; black, plate; black, SMG.
+Analyze the image and follow these rules: If no car is visible, return the string "skip" and stop. If a car is visible, determine its color and license plate. For color: if the color of the car is red, return the string "red". Otherwise, return the string "filter". For license plate: if any part of it is readable, return it as a string; if not readable, return the string "plate". Output exactly a single final string with both results from the color analysis and license plate analysis, with a single space between them and no punctuation. Do not add any extra text or explanation. Examples of valid outputs (do not copy, take as an example): filter, ABC1234; red, plate; red, SMG.
 """
 car_color = "RED"
 car_plate_pattern= "ABC"
