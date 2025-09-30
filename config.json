@@ -1,11 +1,11 @@
 {
-	"run_topic": "running_example",
+	"run_topic": "volleyball",
 	"system": {
-		"input_fps": 20,
-		"window_size": 10,
-		"skip_amount": 10
+		"input_fps": 5,
+		"window_size": 5,
+		"skip_amount": 5
 	},
-	"LLM": "Qwen2.5-VL-3B-Instruct",
+	"LLM": "Test",
 	"topics": {
 		"running_example": {
 			"kafka_topic": "tollbooth_video",
@@ -16,6 +16,30 @@
 				"stolen_red_cars_physical": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_physical.py",
 				"stolen_red_cars_semantic": "topics/running_example/queries/stolen_red_cars/stolen_red_cars_semantic.py"
 			}
+		},
+		"volleyball": {
+			"kafka_topic": "volleyball_video",
+			"video_sender": "topics/volleyball/data/send_video.py",
+			"queries": {
+				"most_offensive_team_naive": "topics/volleyball/queries/most_offensive_team/most_offensive_team_naive.py",
+				"most_offensive_team_semantic": "topics/volleyball/queries/most_offensive_team/most_offensive_team_semantic.py",
+				"most_offensive_team_logical": "topics/volleyball/queries/most_offensive_team/most_offensive_team_logical.py",
+			
+				"amount_of_jumping_players_naive": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_naive.py",
+				"amount_of_jumping_players_semantic": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_semantic.py",
+				"amount_of_jumping_players_logical": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_logical.py",
+
+				"spiking_notification_naive": "topics/volleyball/queries/spiking_notification/spiking_notification_naive.py",
+				"spiking_notification_semantic": "topics/volleyball/queries/spiking_notification/spiking_notification_semantic.py",
+				"spiking_notification_logical": "topics/volleyball/queries/spiking_notification/spiking_notification_logical.py",
+
+				"top_3_actions_naive": "topics/volleyball/queries/top_3_actions/top_3_actions_naive.py",
+				"top_3_actions_semantic": "topics/volleyball/queries/top_3_actions/top_3_actions_semantic.py",
+				"top_3_actions_logical": "topics/volleyball/queries/top_3_actions/top_3_actions_logical.py"
+			}
+		},
+		"extra":{
+			
 		}
 	}
 }

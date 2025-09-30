@@ -1,0 +1,227 @@
+import glob
+import logging
+import time
+import base64
+import requests
+import random
+import datetime
+import ujson
+from collections import Counter
+
+import numpy as np
+import cv2 as cv
+
+from pyflink.common import Encoder, Types, Time, WatermarkStrategy, Duration
+from pyflink.common.serialization import SimpleStringSchema, DeserializationSchema
+from pyflink.common.watermark_strategy import TimestampAssigner
+
+from pyflink.datastream import StreamExecutionEnvironment
+from pyflink.datastream.connectors.file_system import FileSource, StreamFormat, FileSink, OutputFileConfig, RollingPolicy
+from pyflink.datastream.connectors.kafka import FlinkKafkaConsumer, KafkaSink, KafkaRecordSerializationSchema, KafkaSource
+from pyflink.datastream.functions import MapFunction, ReduceFunction, ProcessWindowFunction, ProcessAllWindowFunction, FilterFunction, ProcessFunction
+from pyflink.datastream.window import TumblingEventTimeWindows, TumblingProcessingTimeWindows
+
+from llm_call import prompt_llm
+
+with open('./config.json') as f:
+    config = ujson.load(f)
+
+FPS = config["system"]["input_fps"]
+WINDOW_SIZE = config["system"]["window_size"]
+
+LLM = config["LLM"]
+
+### MAP FUNCTIONS #########
+
+class MapDecodeStream(MapFunction):
+    
+    def map(self, encoded_data):
+
+        decoded_data = ujson.loads(encoded_data)
+        
+        # Decode the image  
+        decoded_image = base64.b64decode(decoded_data["frame"])
+        np_data = np.fromstring(decoded_image,np.uint8)
+        image = cv.imdecode(np_data, cv.IMREAD_UNCHANGED)
+
+        return {
+            "image" : image,
+            "frame_id": decoded_data["frame_id"],
+            "annotation" : {
+                "actions_left" : decoded_data["actions"][0],
+                "actions_right" : decoded_data["actions"][1]
+            }, # list[list] : [[Actions Left], [Actions Right]]
+            "sent" : decoded_data["sent"],
+            "in" : time.time()
+        }
+
+class MapRecolorImage(MapFunction):
+    
+    def map(self, data):
+
+        data["image"] = cv.cvtColor(data["image"], cv.COLOR_BGR2GRAY)
+        return data
+    
+class MapResizeImage(MapFunction):
+    def map(self, data):
+
+        data["image"] = cv.resize(data["image"], (int(data["image"].shape[1]*0.5), int(data["image"].shape[0]*0.5)), interpolation=cv.INTER_AREA)
+        return data
+    
+class MapCropImage(MapFunction):
+    def map(self, data):
+        
+        data["image"] = data["image"][int(data["image"].shape[0]*0.3):, :]
+        return data
+
+class MapPromptLLM(MapFunction):
+    
+    def map(self, data):
+
+        global LLM
+        
+        prompt = """
+        Analyze the following image from a volleyball game. 
+        Return the amount of players that are currently jumping. 
+        The answer should only contain the integer value of the jumping players. 
+        For your answer, do not consider substitutes, referees or coaches.
+        Remember that there are only 12 players on the field, thus your answer cannot be higher.
+        If you cannot give an answer return the integer zero. Do not provide any text or any explanation, just the final answer in the correct format!"""
+
+        start = time.time()
+
+        
+        if LLM == "Test":
+            answer = str(np.random.randint(13, size=1)[0])
+            time.sleep(0.25)
+        else:
+            answer = prompt_llm(LLM, data["image"],prompt)
+        
+        end = time.time()
+
+        data["llm_time"] = end-start
+        data["llm"] = LLM
+        data["error"] = False
+        data["error_reason"] = ""
+
+        # Check the answer of the LLM
+
+
+        if not answer.lower().strip().isdigit():
+            data["error"] = True
+            data["error_reason"] = f"LLM answer is not an integer: {answer}"
+            data["result"] = 0
+
+        elif int(answer.lower().strip()) > 12:
+            data["error"] = True
+            data["error_reason"] = f"LLM answer is larger than 12: {answer}"
+            data["result"] = 0
+
+        else:
+            data["result"] = int(answer.lower().strip())
+        
+        data["image"] = ""
+
+        return data
+
+class MapChangeFormat(MapFunction):
+    def map(self, data):
+
+        data["result"] = data["result"]
+        data["annotation"] = sum([1 if a in ["jumping", "spiking", "blocking"] else 0 for a in data["annotation"]["actions_left"]]) + sum([1 if a in ["jumping", "spiking", "blocking"] else 0 for a in data["annotation"]["actions_right"]])
+
+        data["in_first"] = data["in"]
+        data["in_last"] = data["in"]
+        
+        data["llm_time"] = [data["llm_time"]]
+
+        data["frames"] = int(not data["error"])
+        data["error_frames"] = int(data["error"])
+
+        data["error"] = [data["error"]]
+        data["error_reason"] = [data["error_reason"]]
+
+        return data
+
+class ReduceWindowResults(ReduceFunction):
+
+    def reduce(self, value1, value2):
+
+        return {
+            "result" : value1["result"] + value2["result"],
+            "annotation" : value1["annotation"] + value2["annotation"],
+
+            "in_first" : min(value1["in_first"], value2["in_first"]),
+            "in_last" : max(value1["in_last"], value2["in_last"]),
+
+            "llm_time" : [*value1["llm_time"], *value2["llm_time"]],
+            "llm" : value1["llm"],
+
+            "error" : [*value1["error"], *value2["error"]],
+            "error_reason" : [*value1["error_reason"], *value2["error_reason"]],
+            
+            "frames" : value1["frames"] + value2["frames"],
+            "error_frames" : value1["error_frames"] + value2["error_frames"]
+        }
+
+class MapAddMetrics(MapFunction):
+    def map(self, data):
+        
+        return {
+            "Query": "amount_of_jumping_players_naive",
+            "LLM": data["llm"], 
+
+            "Error": data["error"],
+            "Error Reason": data["error_reason"],
+            
+            "Result": data["result"],
+            "Ground Truth": data["annotation"],
+
+            "Frame Latency" : time.time() - data["in_last"],
+            "LLM Latency": np.mean(data["llm_time"]),
+
+            "Processed Frames": data["frames"],
+            "Error Frames": data["error_frames"],
+            "Expected Frames": FPS * WINDOW_SIZE
+        }
+
+
+###########################
+
+env = StreamExecutionEnvironment.get_execution_environment()
+
+kafka_source = KafkaSource.builder()\
+    .set_bootstrap_servers("localhost:9092")\
+    .set_group_id("volleyball")\
+    .set_topics("volleyball_video")\
+    .set_value_only_deserializer(SimpleStringSchema())\
+    .build()
+
+watermark_strategy = WatermarkStrategy.for_bounded_out_of_orderness(Duration.of_seconds(0)).with_timestamp_assigner(lambda event, _ : ujson.loads(event)["timestamp"])
+
+video_stream = env.from_source(kafka_source, watermark_strategy, "Kafka Source")
+
+# DECODE STREAM ###
+decoded_video_stream = video_stream.map(MapDecodeStream())
+
+# SEND FRAME TO LLM ###
+llm_answer_stream = decoded_video_stream.map(MapPromptLLM())
+
+# MAP-REDUCE ###
+reduced_stream = llm_answer_stream.map(MapChangeFormat())\
+                                .window_all(TumblingEventTimeWindows.of(Time.seconds(WINDOW_SIZE)))\
+                                .reduce(ReduceWindowResults())
+
+result_stream = reduced_stream.map(MapAddMetrics())
+
+kafka_sink = KafkaSink.builder() \
+                      .set_bootstrap_servers("localhost:9092") \
+                      .set_record_serializer(KafkaRecordSerializationSchema.builder()
+                                                                           .set_topic("amount_of_jumping_players_naive")
+                                                                           .set_value_serialization_schema(SimpleStringSchema())
+                                                                           .build()) \
+                      .build()
+
+result_stream.map(lambda x : ujson.dumps(x)).map(lambda x: x, Types.STRING()).sink_to(kafka_sink)
+
+env.execute("amount_of_jumping_players_naive")
