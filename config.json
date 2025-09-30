@@ -1,9 +1,9 @@
 {
-	"run_topic": "tollbooth",
+	"run_topic": "volleyball",
 	"system": {
-		"input_fps": 20,
-		"window_size": 10,
-		"skip_amount": 10
+		"input_fps": 5,
+		"window_size": 5,
+		"skip_amount": 5
 	},
 	"LLM": "Test",
 	"topics": {
@@ -13,6 +13,25 @@
 			"queries": {
 				"unique_license_plates_naive": "topics/tollbooth/queries/unique_license_plates/unique_license_plates_naive.py"
 			}
-		}
+		},
+		"volleyball": {
+			"kafka_topic": "volleyball_video",
+			"video_sender": "topics/volleyball/data/send_video.py",
+			"queries": {
+				"most_offensive_team_naive": "topics/volleyball/queries/most_offensive_team/most_offensive_team_naive.py",
+				"most_offensive_team_semantic": "topics/volleyball/queries/most_offensive_team/most_offensive_team_semantic.py",
+				"most_offensive_team_logical": "topics/volleyball/queries/most_offensive_team/most_offensive_team_logical.py",
+				"amount_of_jumping_players_naive": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_naive.py",
+				"amount_of_jumping_players_semantic": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_semantic.py",
+				"amount_of_jumping_players_logical": "topics/volleyball/queries/amount_of_jumping_players/amount_of_jumping_players_logical.py",
+				"spiking_notification_naive": "topics/volleyball/queries/spiking_notification/spiking_notification_naive.py",
+				"spiking_notification_semantic": "topics/volleyball/queries/spiking_notification/spiking_notification_semantic.py",
+				"spiking_notification_logical": "topics/volleyball/queries/spiking_notification/spiking_notification_logical.py",
+				"top_3_actions_naive": "topics/volleyball/queries/top_3_actions/top_3_actions_naive.py",
+				"top_3_actions_semantic": "topics/volleyball/queries/top_3_actions/top_3_actions_semantic.py",
+				"top_3_actions_logical": "topics/volleyball/queries/top_3_actions/top_3_actions_logical.py"
+			}
+		},
+		"extra": {}
 	}
 }

@@ -50,6 +50,7 @@ while cap.isOpened() and frame_id < 100:
     send_message(
         frame_id,
         ujson.dumps({    
+            "frame_id": frame_id,
             "frame" : image_encoded.decode(),
             "actions" : [
                 [a.strip().strip("\'") for a in annotation["actions_left"].replace("[", "").replace("]", "").split(",")], 
@@ -61,6 +62,8 @@ while cap.isOpened() and frame_id < 100:
     )
     
     frame_id += 1
+
+    print(f"Sent frames: {frame_id}", end="\r")
 
     time.sleep(1/fps)
 
