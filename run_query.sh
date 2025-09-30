@@ -26,8 +26,6 @@ LLM=$(jq -r '.LLM' "$CONFIG")
 KAFKA_TOPIC=$(jq -r ".topics.$RUN_TOPIC.kafka_topic" "$CONFIG")
 VIDEO_SENDER=$(jq -r ".topics.$RUN_TOPIC.video_sender" "$CONFIG")
 
-QUERY_NAME="stolen_red_cars_naive"
-
 SAVE_PATH="results/$LLM/$RUN_TOPIC/$WINDOW_SIZE-$SKIP_AMOUNT/$(date +'%Y_%m_%d_%H_%M_%S')"
 mkdir -p "$SAVE_PATH"
 

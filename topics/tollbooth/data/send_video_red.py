@@ -20,7 +20,7 @@ fps = int(args.fps)
 
 producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
 
-video_path = "topics/tollbooth/data/cars-me/04/out_04"
+video_path = "topics/tollbooth/data/cars-me/04/0_RED"
 
 def send_message(key, value):
     producer.send(
@@ -55,6 +55,7 @@ while cap.isOpened() and frame_id < 100:
     send_message(
         frame_id,
         ujson.dumps({    
+            "frame_id": frame_id,
             "frame" : image_encoded.decode(),
             "plate" : annotation[0],
             "brand" : annotation[1],
