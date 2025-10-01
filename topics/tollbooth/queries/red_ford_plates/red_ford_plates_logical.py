@@ -82,8 +82,7 @@ class MapLLMExtraction(MapFunction):
  
         else:
             if LLM == "Test":
-                choices = ("RED", "BLACK", "SKIP", "FILTER")
-                answer = choices[np.random.randint(len(choices), size=1)[0]]
+                answer = "FORD RED ABC"
                 llm = "test"
                 time.sleep(0.25)        
 
@@ -168,7 +167,6 @@ class ReduceWindowResults(ReduceFunction):
                 "Error_reason": [*value1["Error_reason"], *value2["Error_reason"]],
 
                 "Ingested": [*value1["Ingested"], *value2["Ingested"]],
-                "Answer": [*value1["Answer"], *value2["Answer"]],
                 "Result" : [*value1["Result"], *value2["Result"]],
                 "Car Presence": [*value1["Car Presence"], *value2["Car Presence"]],
                 "Ground Truth" : [*value1["Ground Truth"], *value2["Ground Truth"]],
@@ -200,7 +198,6 @@ class MapAddMetrics(MapFunction):
         result["Error"] = [data["error"]]
         result["Error_reason"] = [data["error_reason"]]
 
-        result["Answer"] = [data["answer"]]
         result["Result"] = [{"plate": data["car_plate"], "brand": data["car_brand"], "color": data["car_color"]}]
         result["Car Presence"] = [data["car_presence"]]
         result["Ground Truth"] = [data["annotation"]]
@@ -217,8 +214,8 @@ class MapAddMetrics(MapFunction):
 # Filter out cars that are not red fords
 class FilterRedFord(FilterFunction):
     def filter(self, data):
-        return data["Result"][0]["brand"] == "FORD" and data["Result"][0]["color"] == "RED"
-
+        return data["car_brand"] == "FORD" and data["car_color"] == "RED"
+    
 #Keep only the distinct plates
 class MapDistinctPlates(MapFunction):
     def map(self, data): 

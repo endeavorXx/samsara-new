@@ -63,7 +63,7 @@ while cap.isOpened() and frame_id < 100:
     
     frame_id += 1
 
-    print(f"Sent frames: {frame_id}", end="\r")
+    #print(f"Sent frames: {frame_id}", end="\r")
 
     time.sleep(1/fps)
 

@@ -1,0 +1,30 @@
++---------- CONFIG ----------+
+
+Run Topic: running_example
+
+Input FPS: 20
+Window Size: 10
+Skip Amount: 5
+
+LLM: Test
+
+Kafka Topic: tollbooth_video
+Video Sender: topics/running_example/data/send_video_red.py
+Result Folder: results/Test/2025_10_01_08_04_16/running_example/10-5
+
++-------- CONFIG END --------+
+
+Set JAVA_HOME to /home/snistor/Work/Samsara-no_docker/environment/jdk-17.0.9
+
+Cleaning old Kafka log.
+Cleaning old Kafka broker log.
+Formatting dynamic metadata voter directory /tmp/kraft-combined-logs with metadata.version 4.1-IV1.
+
+Starting Kafka broker.
+Waiting for Kafka broker to be ready.
+Kafka broker is ready.
+Creating topic 'tollbooth_video'.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic tollbooth_video.
+
+Sending frames to topic tollbooth_video.

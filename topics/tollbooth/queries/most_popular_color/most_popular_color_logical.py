@@ -160,7 +160,6 @@ class ReduceWindowResults(ReduceFunction):
                 "Error_reason": [*value1["Error_reason"], *value2["Error_reason"]],
 
                 "Ingested": [*value1["Ingested"], *value2["Ingested"]],
-                "Answer": [*value1["Answer"], *value2["Answer"]],
                 "Result" : [*value1["Result"], *value2["Result"]],
                 "Car Presence": [*value1["Car Presence"], *value2["Car Presence"]],
                 "Ground Truth" : [*value1["Ground Truth"], *value2["Ground Truth"]],
@@ -192,7 +191,6 @@ class MapAddMetrics(MapFunction):
         result["Error"] = [data["error"]]
         result["Error_reason"] = [data["error_reason"]]
 
-        result["Answer"] = [data["answer"]]
         result["Result"] = [{"plate": data["car_plate"], "brand":"", "color": data["car_color"]}]
         result["Car Presence"] = [data["car_presence"]]
         result["Ground Truth"] = [data["annotation"]]
@@ -212,7 +210,7 @@ class MapPopularColor(MapFunction):
 
         res = {}
         for dic in data["Result"]: 
-            if dic["color"] == "COLOR" : #LLM answers the string "color" if a car is present but it cannot identify the color. We avoid including that in the result
+            if dic["color"] == "COLOR" or dic["color"] == "": #LLM answers the string "color" if a car is present but it cannot identify the color. We avoid including that in the result
                 continue
 
             if dic["color"] == "GREY": #uniform gray and grey, the LLM might mess up
@@ -224,8 +222,10 @@ class MapPopularColor(MapFunction):
             else:
                 res[dic["color"]] = 1
 
-
-        data["Result"] = max(res, key=res.get, default=None) 
+        if len(res) == 0:
+            data["Result"] = ""
+        else:
+            data["Result"] = max(res, key=res.get, default=None) 
         return data
  
 ###########################

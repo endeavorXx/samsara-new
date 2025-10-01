@@ -1,0 +1,61 @@
++---------- CONFIG ----------+
+
+Run Topic: running_example
+
+Input FPS: 20
+Window Size: 10
+Skip Amount: 5
+
+LLM: Test
+
+Kafka Topic: tollbooth_video
+Video Sender: topics/running_example/data/send_video_red.py
+Result Folder: results/Test/2025_10_01_08_17_28/running_example/10-5
+
++-------- CONFIG END --------+
+
+Set JAVA_HOME to /home/snistor/Work/Samsara-no_docker/environment/jdk-17.0.9
+
+Cleaning old Kafka log.
+Cleaning old Kafka broker log.
+Formatting dynamic metadata voter directory /tmp/kraft-combined-logs with metadata.version 4.1-IV1.
+
+Starting Kafka broker.
+Waiting for Kafka broker to be ready.
+Kafka broker is ready.
+Creating topic 'tollbooth_video'.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic tollbooth_video.
+
+Sending frames to topic tollbooth_video.
+Sent 100 frame(s) to topic tollbooth_video.
+
+Stopping running Flink clusters.
+No taskexecutor daemon to stop on host HP-EliteBook-845-G7-Notebook-PC.
+No standalonesession daemon to stop on host HP-EliteBook-845-G7-Notebook-PC.
+
++---------- QUERIES ----------+
+
+Processing query: stolen_red_cars_semantic - topics/running_example/queries/stolen_red_cars/stolen_red_cars_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID dc6bf6fde140a3892dabfbcb84c8ce29
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: dc6bf6fde140a3892dabfbcb84c8ce29
+Received first message.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job dc6bf6fde140a3892dabfbcb84c8ce29.
+Cancelled job dc6bf6fde140a3892dabfbcb84c8ce29.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 40740) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 40112) on host HP-EliteBook-845-G7-Notebook-PC.
+
++-------- QUERIES END --------+
+
+Stopping Kafka broker.
+
+Done.

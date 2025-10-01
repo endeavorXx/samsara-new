@@ -1,0 +1,691 @@
++---------- CONFIG ----------+
+
+Run Topic: tollbooth
+
+Input FPS: 5
+Window Size: 5
+Skip Amount: 5
+
+LLM: Test
+
+Kafka Topic: tollbooth_video
+Video Sender: topics/running_example/data/send_video_red.py
+Result Folder: results/Test/tollbooth/5-5/2025_09_30_15_52_51
+
++-------- CONFIG END --------+
+
+Set JAVA_HOME to /home/snistor/Work/Samsara-no_docker/environment/jdk-17.0.9
+
+Cleaning old Kafka log.
+Cleaning old Kafka broker log.
+Formatting dynamic metadata voter directory /tmp/kraft-combined-logs with metadata.version 4.1-IV1.
+
+Starting Kafka broker.
+Waiting for Kafka broker to be ready.
+Kafka broker is ready.
+Creating topic 'tollbooth_video'.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic tollbooth_video.
+
+Sending frames to topic tollbooth_video.
+Sent frames: 1Sent frames: 2Sent frames: 3Sent frames: 4Sent frames: 5Sent frames: 6Sent frames: 7Sent frames: 8Sent frames: 9Sent frames: 10Sent frames: 11Sent frames: 12Sent frames: 13Sent frames: 14Sent frames: 15Sent frames: 16Sent frames: 17Sent frames: 18Sent frames: 19Sent frames: 20Sent frames: 21Sent frames: 22Sent frames: 23Sent frames: 24Sent frames: 25Sent frames: 26Sent frames: 27Sent frames: 28Sent frames: 29Sent frames: 30Sent frames: 31Sent frames: 32Sent frames: 33Sent frames: 34Sent frames: 35Sent frames: 36Sent frames: 37Sent frames: 38Sent frames: 39Sent frames: 40Sent frames: 41Sent frames: 42Sent frames: 43Sent frames: 44Sent frames: 45Sent frames: 46Sent frames: 47Sent frames: 48Sent frames: 49Sent frames: 50Sent frames: 51Sent frames: 52Sent frames: 53Sent frames: 54Sent frames: 55Sent frames: 56Sent frames: 57Sent frames: 58Sent frames: 59Sent frames: 60Sent frames: 61Sent frames: 62Sent frames: 63Sent frames: 64Sent frames: 65Sent frames: 66Sent frames: 67Sent frames: 68Sent frames: 69Sent frames: 70Sent frames: 71Sent frames: 72Sent frames: 73Sent frames: 74Sent frames: 75Sent frames: 76Sent frames: 77Sent frames: 78Sent frames: 79Sent frames: 80Sent frames: 81Sent frames: 82Sent frames: 83Sent frames: 84Sent frames: 85Sent frames: 86Sent frames: 87Sent frames: 88Sent frames: 89Sent frames: 90Sent frames: 91Sent frames: 92Sent frames: 93Sent frames: 94Sent frames: 95Sent frames: 96Sent frames: 97Sent frames: 98Sent frames: 99Sent frames: 100Sent 100 frame(s) to topic tollbooth_video.
+
+Stopping running Flink clusters.
+No taskexecutor daemon to stop on host HP-EliteBook-845-G7-Notebook-PC.
+No standalonesession daemon to stop on host HP-EliteBook-845-G7-Notebook-PC.
+
++---------- QUERIES ----------+
+
+Processing query: most_popular_brand_color_naive - topics/tollbooth/queries/most_popular_brand_color/most_popular_brand_color_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 5715c140fe0a4ee3012baeb40d5cdfaf
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 5715c140fe0a4ee3012baeb40d5cdfaf
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 5715c140fe0a4ee3012baeb40d5cdfaf.
+Cancelled job 5715c140fe0a4ee3012baeb40d5cdfaf.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 637046) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 636415) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_semantic - topics/tollbooth/queries/most_popular_brand/most_popular_brand_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 7f101a9711731c8a0d541da13440c003
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 7f101a9711731c8a0d541da13440c003
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 7f101a9711731c8a0d541da13440c003.
+Cancelled job 7f101a9711731c8a0d541da13440c003.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 641460) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 640846) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_color_logical - topics/tollbooth/queries/most_popular_brand_color/most_popular_brand_color_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 193e3d404351634d1cc31dde2d022bff
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 193e3d404351634d1cc31dde2d022bff
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 193e3d404351634d1cc31dde2d022bff.
+Cancelled job 193e3d404351634d1cc31dde2d022bff.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 645854) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 645228) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: license_plate_recognition_logical - topics/tollbooth/queries/license_plate_recognition/license_plate_recognition_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID c3d5220a733cd87f8c27b596143ec612
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: c3d5220a733cd87f8c27b596143ec612
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job c3d5220a733cd87f8c27b596143ec612.
+Cancelled job c3d5220a733cd87f8c27b596143ec612.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 650416) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 649796) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_naive - topics/tollbooth/queries/most_popular_brand/most_popular_brand_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 2221e605e6e1f06d7fe86cfa58f1114b
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 2221e605e6e1f06d7fe86cfa58f1114b
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 2221e605e6e1f06d7fe86cfa58f1114b.
+Cancelled job 2221e605e6e1f06d7fe86cfa58f1114b.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 654879) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 654243) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_logical - topics/tollbooth/queries/most_popular_brand/most_popular_brand_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 916e66cd5772e7ecedd4acb253e98f7f
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 916e66cd5772e7ecedd4acb253e98f7f
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 916e66cd5772e7ecedd4acb253e98f7f.
+Cancelled job 916e66cd5772e7ecedd4acb253e98f7f.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 659458) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 658827) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: red_ford_plates_physical - topics/tollbooth/queries/red_ford_plates/red_ford_plates_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 607ab81d2b529d86890c40c514934e0d
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 607ab81d2b529d86890c40c514934e0d
+Received 1 messages.Received 1 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 607ab81d2b529d86890c40c514934e0d.
+Cancelled job 607ab81d2b529d86890c40c514934e0d.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 663810) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 663176) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: license_plate_recognition_naive - topics/tollbooth/queries/license_plate_recognition/license_plate_recognition_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID ad0960d34b01d2a32c4c907631712d18
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: ad0960d34b01d2a32c4c907631712d18
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job ad0960d34b01d2a32c4c907631712d18.
+Cancelled job ad0960d34b01d2a32c4c907631712d18.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 668184) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 667559) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: unique_license_plates_logical - topics/tollbooth/queries/unique_license_plates/unique_license_plates_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 152a52ed0ad0a042c3c86971846ffa06
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 152a52ed0ad0a042c3c86971846ffa06
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 152a52ed0ad0a042c3c86971846ffa06.
+Cancelled job 152a52ed0ad0a042c3c86971846ffa06.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 672558) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 671938) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: license_plate_recognition_physical - topics/tollbooth/queries/license_plate_recognition/license_plate_recognition_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID dfca60a0ad1a7371f14ecf1288a0c34d
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: dfca60a0ad1a7371f14ecf1288a0c34d
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job dfca60a0ad1a7371f14ecf1288a0c34d.
+Cancelled job dfca60a0ad1a7371f14ecf1288a0c34d.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 676990) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 676353) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: red_ford_plates_logical - topics/tollbooth/queries/red_ford_plates/red_ford_plates_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID f37a7cc29b13bc0c4b2ef2189439982a
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: f37a7cc29b13bc0c4b2ef2189439982a
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job f37a7cc29b13bc0c4b2ef2189439982a.
+Cancelled job f37a7cc29b13bc0c4b2ef2189439982a.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 681811) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 681189) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_color_physical - topics/tollbooth/queries/most_popular_brand_color/most_popular_brand_color_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 903fc66e336c296d9cbf07dd5a2667c0
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 903fc66e336c296d9cbf07dd5a2667c0
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 903fc66e336c296d9cbf07dd5a2667c0.
+Cancelled job 903fc66e336c296d9cbf07dd5a2667c0.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 686168) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 685544) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: repeating_license_plates_semantic - topics/tollbooth/queries/repeating_license_plates/repeating_license_plates_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 890c27b6d1136f9572f2cddefa4058f1
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 890c27b6d1136f9572f2cddefa4058f1
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 890c27b6d1136f9572f2cddefa4058f1.
+Cancelled job 890c27b6d1136f9572f2cddefa4058f1.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 690536) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 689915) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: license_plate_recognition_semantic - topics/tollbooth/queries/license_plate_recognition/license_plate_recognition_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID a40e8edd088d7cfea30d1fd896d778e8
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: a40e8edd088d7cfea30d1fd896d778e8
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job a40e8edd088d7cfea30d1fd896d778e8.
+Cancelled job a40e8edd088d7cfea30d1fd896d778e8.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 694867) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 694235) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_brand_recognition_logical - topics/tollbooth/queries/car_brand_recognition/car_brand_recognition_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 92debaab608e3c9019ce993fc67039c3
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 92debaab608e3c9019ce993fc67039c3
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 92debaab608e3c9019ce993fc67039c3.
+Cancelled job 92debaab608e3c9019ce993fc67039c3.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 699181) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 698565) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_color_naive - topics/tollbooth/queries/most_popular_color/most_popular_color_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID b5ee2fb5fd29edf35ff3bd4c4a2d735b
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: b5ee2fb5fd29edf35ff3bd4c4a2d735b
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job b5ee2fb5fd29edf35ff3bd4c4a2d735b.
+Cancelled job b5ee2fb5fd29edf35ff3bd4c4a2d735b.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 703549) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 702925) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: unique_license_plates_semantic - topics/tollbooth/queries/unique_license_plates/unique_license_plates_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID dac20cd09f60a37b1f9c0c1d20b5987d
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: dac20cd09f60a37b1f9c0c1d20b5987d
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job dac20cd09f60a37b1f9c0c1d20b5987d.
+Cancelled job dac20cd09f60a37b1f9c0c1d20b5987d.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 707893) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 707265) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: repeating_license_plates_physical - topics/tollbooth/queries/repeating_license_plates/repeating_license_plates_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 762d62c7d2c4326cc399ae3cb56e29ae
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 762d62c7d2c4326cc399ae3cb56e29ae
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 762d62c7d2c4326cc399ae3cb56e29ae.
+Cancelled job 762d62c7d2c4326cc399ae3cb56e29ae.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 712240) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 711627) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_color_recognition_logical - topics/tollbooth/queries/car_color_recognition/car_color_recognition_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID a93bc702cc1a119379fd9c92727ea428
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: a93bc702cc1a119379fd9c92727ea428
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job a93bc702cc1a119379fd9c92727ea428.
+Cancelled job a93bc702cc1a119379fd9c92727ea428.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 716683) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 716055) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_color_semantic - topics/tollbooth/queries/most_popular_brand_color/most_popular_brand_color_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 462ecfcb48beaa3a90b6e8a8e6c7b5b3
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 462ecfcb48beaa3a90b6e8a8e6c7b5b3
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 462ecfcb48beaa3a90b6e8a8e6c7b5b3.
+Cancelled job 462ecfcb48beaa3a90b6e8a8e6c7b5b3.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 721025) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 720403) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_color_semantic - topics/tollbooth/queries/most_popular_color/most_popular_color_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID d5490de5d3ff5ac603f4dfc90feb007d
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: d5490de5d3ff5ac603f4dfc90feb007d
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job d5490de5d3ff5ac603f4dfc90feb007d.
+Cancelled job d5490de5d3ff5ac603f4dfc90feb007d.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 725365) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 724743) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_color_recognition_semantic - topics/tollbooth/queries/car_color_recognition/car_color_recognition_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 2c23248ee975ef83dd14729b139076bc
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 2c23248ee975ef83dd14729b139076bc
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 2c23248ee975ef83dd14729b139076bc.
+Cancelled job 2c23248ee975ef83dd14729b139076bc.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 729711) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 729086) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: red_ford_plates_semantic - topics/tollbooth/queries/red_ford_plates/red_ford_plates_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 62304fba2ff8348fa9dd1ce993ba06bd
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 62304fba2ff8348fa9dd1ce993ba06bd
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 62304fba2ff8348fa9dd1ce993ba06bd.
+Cancelled job 62304fba2ff8348fa9dd1ce993ba06bd.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 734024) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 733391) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: repeating_license_plates_naive - topics/tollbooth/queries/repeating_license_plates/repeating_license_plates_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 2a5fe56bce881a8910586b6764b40577
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 2a5fe56bce881a8910586b6764b40577
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 2a5fe56bce881a8910586b6764b40577.
+Cancelled job 2a5fe56bce881a8910586b6764b40577.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 738578) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 737948) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: unique_license_plates_naive - topics/tollbooth/queries/unique_license_plates/unique_license_plates_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 4ef826652e39150520988255c7624ac4
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 4ef826652e39150520988255c7624ac4
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 4ef826652e39150520988255c7624ac4.
+Cancelled job 4ef826652e39150520988255c7624ac4.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 742875) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 742265) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: unique_license_plates_physical - topics/tollbooth/queries/unique_license_plates/unique_license_plates_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID d6e626174f2194a7af0e12833da856b9
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: d6e626174f2194a7af0e12833da856b9
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job d6e626174f2194a7af0e12833da856b9.
+Cancelled job d6e626174f2194a7af0e12833da856b9.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 747210) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 746579) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_brand_recognition_naive - topics/tollbooth/queries/car_brand_recognition/car_brand_recognition_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 25cd87199e74903c3f1c728318be3b15
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 25cd87199e74903c3f1c728318be3b15
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 25cd87199e74903c3f1c728318be3b15.
+Cancelled job 25cd87199e74903c3f1c728318be3b15.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 751552) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 750931) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: red_ford_plates_naive - topics/tollbooth/queries/red_ford_plates/red_ford_plates_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID eb00e76e3a72beac2697f8a3036f3465
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: eb00e76e3a72beac2697f8a3036f3465
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job eb00e76e3a72beac2697f8a3036f3465.
+Cancelled job eb00e76e3a72beac2697f8a3036f3465.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 755828) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 755204) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_brand_recognition_physical - topics/tollbooth/queries/car_brand_recognition/car_brand_recognition_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 114db6a7185ebe2c1b306cbde19d93a4
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 114db6a7185ebe2c1b306cbde19d93a4
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 114db6a7185ebe2c1b306cbde19d93a4.
+Cancelled job 114db6a7185ebe2c1b306cbde19d93a4.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 760271) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 759618) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_color_recognition_physical - topics/tollbooth/queries/car_color_recognition/car_color_recognition_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 855c08e87696001d996ce61c49c0b958
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 855c08e87696001d996ce61c49c0b958
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 855c08e87696001d996ce61c49c0b958.
+Cancelled job 855c08e87696001d996ce61c49c0b958.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 764768) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 764147) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_brand_physical - topics/tollbooth/queries/most_popular_brand/most_popular_brand_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 3b6835b832e1e64f26d8902f0176fc1b
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 3b6835b832e1e64f26d8902f0176fc1b
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 3b6835b832e1e64f26d8902f0176fc1b.
+Cancelled job 3b6835b832e1e64f26d8902f0176fc1b.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 769356) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 768704) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_brand_recognition_semantic - topics/tollbooth/queries/car_brand_recognition/car_brand_recognition_semantic.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID bf2fa7d5df76e01e73a474d97c9e7570
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: bf2fa7d5df76e01e73a474d97c9e7570
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job bf2fa7d5df76e01e73a474d97c9e7570.
+Cancelled job bf2fa7d5df76e01e73a474d97c9e7570.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 773746) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 773113) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: repeating_license_plates_logical - topics/tollbooth/queries/repeating_license_plates/repeating_license_plates_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID ecfc6838396725474c525134313ef65c
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: ecfc6838396725474c525134313ef65c
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job ecfc6838396725474c525134313ef65c.
+Cancelled job ecfc6838396725474c525134313ef65c.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 778076) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 777465) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_color_physical - topics/tollbooth/queries/most_popular_color/most_popular_color_physical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID dc4405c3fdde26e22739a481233d27a3
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: dc4405c3fdde26e22739a481233d27a3
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job dc4405c3fdde26e22739a481233d27a3.
+Cancelled job dc4405c3fdde26e22739a481233d27a3.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 782403) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 781783) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: most_popular_color_logical - topics/tollbooth/queries/most_popular_color/most_popular_color_logical.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 9d690497448c8b698e80d60814d27e39
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 9d690497448c8b698e80d60814d27e39
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 5 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 9d690497448c8b698e80d60814d27e39.
+Cancelled job 9d690497448c8b698e80d60814d27e39.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 786746) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 786125) on host HP-EliteBook-845-G7-Notebook-PC.
+
+Processing query: car_color_recognition_naive - topics/tollbooth/queries/car_color_recognition/car_color_recognition_naive.py.
+
+Starting cluster.
+Starting standalonesession daemon on host HP-EliteBook-845-G7-Notebook-PC.
+Starting taskexecutor daemon on host HP-EliteBook-845-G7-Notebook-PC.
+/home/snistor/miniconda3/envs/samsara/lib/python3.11/site-packages/apache_beam/runners/portability/stager.py:63: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Job has been submitted with JobID 188dc605febe53d7f679f4db281965d5
+Waiting for the Flink job to be submitted.
+Job submitted with Job ID: 188dc605febe53d7f679f4db281965d5
+Received 1 messages.Received 2 messages.Received 3 messages.Received 4 messages.Received 5 messages.Received 6 messages.Received 7 messages.Received 8 messages.Received 9 messages.Received 10 messages.Received 11 messages.Received 12 messages.Received 13 messages.Received 14 messages.Received 15 messages.Received 16 messages.Received 17 messages.Received 18 messages.Received 19 messages.Received 20 messages.Received 21 messages.Received 22 messages.Received 23 messages.Received 24 messages.Received 25 messages.Received 26 messages.Received 27 messages.Received 28 messages.Received 29 messages.Received 30 messages.Received 31 messages.Received 32 messages.Received 33 messages.Received 34 messages.Received 35 messages.Received 36 messages.Received 37 messages.Received 38 messages.Received 39 messages.Received 40 messages.Received 41 messages.Received 42 messages.Received 43 messages.Received 44 messages.Received 45 messages.Received 46 messages.Received 47 messages.Received 48 messages.Received 49 messages.Received 50 messages.Received 51 messages.Received 52 messages.Received 53 messages.Received 54 messages.Received 55 messages.Received 56 messages.Received 57 messages.Received 58 messages.Received 59 messages.Received 60 messages.Received 61 messages.Received 62 messages.Received 63 messages.Received 64 messages.Received 65 messages.Received 66 messages.Received 67 messages.Received 68 messages.Received 69 messages.Received 70 messages.Received 71 messages.Received 72 messages.Received 73 messages.Received 74 messages.Received 75 messages.Received 76 messages.Received 77 messages.Received 78 messages.Received 79 messages.Received 80 messages.Received 81 messages.Received 82 messages.Received 83 messages.Received 84 messages.Received 85 messages.Received 86 messages.Received 87 messages.Received 88 messages.Received 89 messages.Received 90 messages.Received 91 messages.Received 92 messages.Received 93 messages.Received 94 messages.Received 95 messages.Received 96 messages.Received 97 messages.Received 98 messages.Received 99 messages.Received 100 messages.Received 100 messages.
+Last message received 1.0 minutes ago. Exiting.
+Cancelling job 188dc605febe53d7f679f4db281965d5.
+Cancelled job 188dc605febe53d7f679f4db281965d5.
+Stopping Flink cluster.
+Stopping taskexecutor daemon (pid: 791183) on host HP-EliteBook-845-G7-Notebook-PC.
+Stopping standalonesession daemon (pid: 790552) on host HP-EliteBook-845-G7-Notebook-PC.
+
++-------- QUERIES END --------+
+
+Stopping Kafka broker.
+
+Done.

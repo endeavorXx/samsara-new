@@ -81,7 +81,6 @@ class MapLLMExtraction(MapFunction):
         end = time.time()
       
     
-        data["answer"] = answer
         data["llm_time"] = end-start
         data["llm"] = llm
         data["error"] = False #Check if answer was invalid
@@ -119,7 +118,6 @@ class ReduceWindowResults(ReduceFunction):
                 "Error_reason": [*value1["Error_reason"], *value2["Error_reason"]],
 
                 "Ingested": [*value1["Ingested"], *value2["Ingested"]],
-                "Answer": [*value1["Answer"], *value2["Answer"]],
                 "Result" : [*value1["Result"], *value2["Result"]],
                 "Car Presence": [*value1["Car Presence"], *value2["Car Presence"]],
                 "Ground Truth" : [*value1["Ground Truth"], *value2["Ground Truth"]],
@@ -151,7 +149,6 @@ class MapAddMetrics(MapFunction):
         result["Error"] = [data["error"]]
         result["Error_reason"] = [data["error_reason"]]
 
-        result["Answer"] = [data["answer"]]
         result["Result"] = [{"plate": data["car_plate"], "brand":"", "color": data["car_color"]}]
         result["Car Presence"] = [data["car_presence"]]
         result["Ground Truth"] = [data["annotation"]]

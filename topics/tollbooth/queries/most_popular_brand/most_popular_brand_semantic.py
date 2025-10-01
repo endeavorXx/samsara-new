@@ -161,7 +161,6 @@ class ReduceWindowResults(ReduceFunction):
                 "Error_reason": [*value1["Error_reason"], *value2["Error_reason"]],
 
                 "Ingested": [*value1["Ingested"], *value2["Ingested"]],
-                "Answer": [*value1["Answer"], *value2["Answer"]],
                 "Result" : [*value1["Result"], *value2["Result"]],
                 "Car Presence": [*value1["Car Presence"], *value2["Car Presence"]],
                 "Ground Truth" : [*value1["Ground Truth"], *value2["Ground Truth"]],
@@ -191,7 +190,6 @@ class MapAddMetrics(MapFunction):
         result["Error"] = [data["error"]]
         result["Error_reason"] = [data["error_reason"]]
 
-        result["Answer"] = [data["answer"]]
         result["Result"] = [{"plate": data["car_plate"], "brand": data["car_brand"], "color": data["car_color"]}]
         result["Car Presence"] = [data["car_presence"]]
         result["Ground Truth"] = [data["annotation"]]
@@ -211,7 +209,7 @@ class MapPopularBrand(MapFunction):
 
         res = {}
         for dic in data["Result"]: 
-            if dic["brand"] == "BRAND" : #LLM answers the string "brand" if a car is present but it cannot identify the brand. We avoid including that in the result
+            if dic["brand"] == "BRAND" or dic["brand"] == "": #LLM answers the string "brand" if a car is present but it cannot identify the brand. We avoid including that in the result
                 continue
 
             if dic["brand"] in res:
@@ -220,8 +218,12 @@ class MapPopularBrand(MapFunction):
             else:
                 res[dic["brand"]] = 1
 
+        if len(res) == 0:
+            data["Result"] = ""
 
-        data["Result"] = max(res, key=res.get, default=None) 
+        else:
+            data["Result"] = max(res, key=res.get, default=None) 
+        
         return data
  
 ###########################

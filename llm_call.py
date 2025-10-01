@@ -108,7 +108,8 @@ def send_to_ollama(model, img, prompt, examples=[]):
 
 def send_to_vllm(model, img, prompt):
     openai_api_key = "EMPTY"
-    openai_api_base = "http://localhost:8000/v1"
+    #openai_api_base = "http://localhost:8000/v1"
+    openai_api_base = "https://notified-shoe-concern-digital.trycloudflare.com/v1"
 
     client = OpenAI(
         api_key=openai_api_key,
@@ -158,8 +159,12 @@ def prompt_llm(llm, img, prompt, examples=[]):
             return send_to_vllm("Qwen/Qwen2.5-VL-3B-Instruct", img, prompt)
         case "Qwen2.5-VL-3B-Instruct-quantized.w8a8":
             return send_to_vllm("RedHatAI/Qwen2.5-VL-3B-Instruct-quantized.w8a8", img, prompt)
+        case "Qwen2.5-VL-72B-Instruct":
+            return send_to_vllm("Qwen/Qwen2.5-VL-72B-Instruct", img, prompt)
+        case "Qwen2.5-VL-72B-Instruct-quantized.w8a8":
+            return send_to_vllm("RedHatAI/Qwen2.5-VL-72B-Instruct-quantized.w8a8", img, prompt)
 
-    return "1"
+    return "Unknown LLM"
 
     #return send_to_ollama("llava", img, prompt, examples)
     #return send_to_ollama("bakllava", img, prompt, examples) # Poor results

@@ -1,5 +1,4 @@
 #!/usr/bin/bash 
-#set -e
 
 # Configurable variables
 ENV_DIR="environment"
@@ -12,7 +11,8 @@ CURRENT_DIR="$(pwd)"
 
 CONFIG="config.json"
 
-RUN_TOPIC=$(jq -r '.run_topic' "$CONFIG")
+#RUN_TOPIC=$(jq -r '.run_topic' "$CONFIG")
+RUN_TOPIC=$1
 
 # System config
 FPS=$(jq -r '.system.input_fps' "$CONFIG")
@@ -26,7 +26,10 @@ LLM=$(jq -r '.LLM' "$CONFIG")
 KAFKA_TOPIC=$(jq -r ".topics.$RUN_TOPIC.kafka_topic" "$CONFIG")
 VIDEO_SENDER=$(jq -r ".topics.$RUN_TOPIC.video_sender" "$CONFIG")
 
-SAVE_PATH="results/$LLM/$RUN_TOPIC/$WINDOW_SIZE-$SKIP_AMOUNT/$(date +'%Y_%m_%d_%H_%M_%S')"
+QUERY_NAME="stolen_red_cars_naive"
+
+#SAVE_PATH="results/$LLM/$RUN_TOPIC/$WINDOW_SIZE-$SKIP_AMOUNT/$(date +'%Y_%m_%d_%H_%M_%S')"
+SAVE_PATH="results/$LLM/$2/$RUN_TOPIC/$WINDOW_SIZE-$SKIP_AMOUNT"
 mkdir -p "$SAVE_PATH"
 
 echo "+---------- CONFIG ----------+"
@@ -116,6 +119,10 @@ done < <(
 
 )
 
+echo
+echo "Stopping running Flink clusters."
+"$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
+
 echo 
 echo "+---------- QUERIES ----------+"
 
@@ -154,10 +161,8 @@ for QUERY in "${!QUERIES[@]}"; do
     "$ENV_DIR/flink-1.20.1/bin/flink" cancel $JOB_ID
 
     # Stop Flink cluster
-    echo
     echo "Stopping Flink cluster."
     "$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
-
 done
 
 echo 
