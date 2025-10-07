@@ -138,7 +138,7 @@ class MapLLMExtraction(MapFunction):
 class MapResizeImage(MapFunction):
     def map(self, data):
 
-        data["image"] = cv.resize(data["image"], (640, 640), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings in the future
+        data["image"] = cv.resize(data["image"], (366, 318), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings in the future
         return data
 
 class MapCropImage(MapFunction):

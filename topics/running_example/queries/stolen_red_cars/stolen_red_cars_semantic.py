@@ -256,9 +256,6 @@ filtered_stream = llm_answer_extract.filter(ColorAndPlateFilter(car_color, car_p
 
 result_stream = filtered_stream.map(MapAddMetrics())
 
-
-result_stream = llm_answer_extract.map(MapAddMetrics())
-
 kafka_sink = KafkaSink.builder() \
                       .set_bootstrap_servers("localhost:9092") \
                       .set_record_serializer(KafkaRecordSerializationSchema.builder()

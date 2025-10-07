@@ -158,7 +158,7 @@ class MapLLMExtraction(MapFunction):
 class MapResizeImage(MapFunction):
     def map(self, data):
 
-        data["image"] = cv.resize(data["image"], (640, 640), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings in the future
+        data["image"] = cv.resize(data["image"], (366, 318), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings in the future
         return data
 
 class MapCropImage(MapFunction):
@@ -263,7 +263,7 @@ cropped = decoded_video_stream.map(MapCropImage(310, 920, 120, 650)) #semantic c
 downsampled = cropped.map(MapResizeImage())
 # SEND FRAME TO LLM ###
 
-llm_answer_extract = cropped.map(MapLLMExtraction(prompt_extraction))
+llm_answer_extract = downsampled.map(MapLLMExtraction(prompt_extraction))
 
 filtered_stream = llm_answer_extract.filter(PlateFilter(car_plate_pattern))
 
