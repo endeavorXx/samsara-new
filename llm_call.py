@@ -108,8 +108,8 @@ def send_to_ollama(model, img, prompt, examples=[]):
 
 def send_to_vllm(model, img, prompt):
     openai_api_key = "EMPTY"
-    #openai_api_base = "http://localhost:8000/v1"
-    openai_api_base = "https://notified-shoe-concern-digital.trycloudflare.com/v1"
+    openai_api_base = "http://localhost:8000/v1"
+    #openai_api_base = "https://notified-shoe-concern-digital.trycloudflare.com/v1"
 
     client = OpenAI(
         api_key=openai_api_key,
