@@ -35,7 +35,7 @@ cap = cv.VideoCapture(f"{video_path}.mp4")
 
 frame_id = 0
 
-while cap.isOpened() and frame_id < 100:
+while cap.isOpened(): 
     ret, frame = cap.read()
 
     if not ret:

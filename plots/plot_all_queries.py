@@ -196,7 +196,7 @@ for i, opt in enumerate(["Naive", "Semantic + Logical + Physical"]):
     df_opt = data_df[data_df["Optimization Level"] == opt].groupby(["Query"], as_index=False).agg({
         "Mean Throughput" : "mean"
     })
-    bars = ax.bar(x + ((-1)**(not i) * bar_width/2), [df_opt[df_opt["Query"] == q]["Mean Throughput"].values[0] for q in  queries], width=bar_width, label=opt, color=colors[i])
+    bars = ax.bar(x + ((-1)**(not i) * bar_width/2), [df_opt[df_opt["Query"] == q]["Mean Throughput"].values[0] for q in  queries], width=bar_width, label=opt if opt=="Naive" else "Samsara", color=colors[i])
 
     for bar in bars:
         height = bar.get_height()

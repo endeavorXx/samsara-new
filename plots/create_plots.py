@@ -25,12 +25,12 @@ import spiking_notification_metrics
 import top_3_actions_metrics
 
 models = {
-    "Qwen2.5-VL-3B-Instruct" : "2025_10_03_06_06_39/*/10-10",
+   # "Qwen2.5-VL-3B-Instruct" : "2025_10_03_06_06_39/*/10-10",
     "Qwen2.5-VL-3B-Instruct-quantized.w8a8" : "2025_10_02_15_59_48/*/10-10",
-    "Qwen2.5-VL-7B-Instruct" : "2025_10_01_19_49_33/*/10-10",
-    "Qwen2.5-VL-7B-Instruct-quantized.w8a8" : "2025_10_02_06_43_33/*/10-10",
-    "Qwen2.5-VL-72B-Instruct" : "2025_10_04_08_40_00/*/10-10",
-    "Qwen2.5-VL-72B-Instruct-quantized.w8a8" : "2025_10_03_16_33_44/*/10-10",
+   # "Qwen2.5-VL-7B-Instruct" : "2025_10_01_19_49_33/*/10-10",
+   # "Qwen2.5-VL-7B-Instruct-quantized.w8a8" : "2025_10_02_06_43_33/*/10-10",
+   # "Qwen2.5-VL-72B-Instruct" : "2025_10_04_08_40_00/*/10-10",
+   # "Qwen2.5-VL-72B-Instruct-quantized.w8a8" : "2025_10_03_16_33_44/*/10-10",
 }
 
 query_metrics = {
@@ -44,7 +44,7 @@ query_metrics = {
     "most_popular_brand" : most_popular_brand_metrics.get_metrics,
     "most_popular_brand_color" : most_popular_brand_color_metrics.get_metrics,
     "most_popular_color" : most_popular_color_metrics.get_metrics,
-    "red_ford_plates" : red_ford_plates_metrics.get_metrics,
+  #  "red_ford_plates" : red_ford_plates_metrics.get_metrics,
     "repeating_license_plates" : repeating_license_plates_metrics.get_metrics,
     "unique_license_plates" : unique_license_plates_metrics.get_metrics,
 
@@ -82,6 +82,8 @@ for model in models.keys():
             #if not query.startswith("top_3_actions"):
             #    continue
 
+            if query.startswith("red_ford"):
+                continue
             #print(f"    {query}")
 
             df_query = pd.read_json(query_path, lines=True)
@@ -161,7 +163,7 @@ symbols = ["x", "o", "v", "s", "p", "*", "h", "^"]
 cmap = cm.get_cmap('tab10', 8)
 colors = [cmap(i) for i in range(8)]
 
-plt.rcParams.update({'font.size': 16})
+plt.rcParams.update({'font.size': 20})
 
 ################
 
@@ -178,8 +180,8 @@ df_reduced = data_df[data_df["Optimization Level"].isin(["Naive", "Semantic + Lo
 df_reduced = df_reduced.groupby(["Optimization Level"], as_index=False).agg({
     "Mean Throughput" : "mean"
 })
-
-bars = ax.bar(df_reduced["Optimization Level"], df_reduced["Mean Throughput"])
+x_labels = np.where(df_reduced["Optimization Level"] == "Naive", "Naive", "Samsara")
+bars = ax.bar(x_labels, df_reduced["Mean Throughput"])
 
 for bar in bars:
     height = bar.get_height()
@@ -205,9 +207,11 @@ df_reduced = data_df[(data_df["Optimization Level"].isin(["Naive", "Semantic + L
 df_reduced = df_reduced.groupby(["Optimization Level"], as_index=False).agg({
     "Mean Throughput" : "mean"
 })
-
-bars = ax.bar(df_reduced["Optimization Level"], df_reduced["Mean Throughput"])
-
+x_labels = np.where(df_reduced["Optimization Level"] == "Naive", "Naive", "Samsara")
+bars = ax.bar(x_labels, df_reduced["Mean Throughput"])
+y_ticks = plt.yticks()[0]
+new_ticks = list(y_ticks)+[60]
+plt.yticks(new_ticks)
 for bar in bars:
     height = bar.get_height()
     ax.text(
@@ -218,8 +222,8 @@ for bar in bars:
     )
 
 plt.xlabel("Optimization Level")
-plt.ylabel("Mean Throughput (FPS)")
-plt.savefig("plots/throughput_naive_fully_optimized_running_example.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
+plt.ylabel("Throughput (FPS)")
+plt.savefig("plots/fig-1-plot.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
 
 ################
 
