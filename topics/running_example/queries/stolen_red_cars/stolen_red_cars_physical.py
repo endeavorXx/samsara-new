@@ -172,9 +172,17 @@ class MapLLMExtraction(MapFunction):
 
     
 class MapResizeImage(MapFunction):
+
+    def __init__(self, size_x, size_y):
+        self.size_x = size_x
+        self.size_y = size_y
+
     def map(self, data):
 
-        data["image"] = cv.resize(data["image"], (640, 640), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings 
+        if data["image"] == "":
+            return data
+
+        data["image"] = cv.resize(data["image"], (self.size_x, self.size_y), interpolation=cv.INTER_AREA) #640x640 for YOLO default settings 
         return data
 
 class MapCropImage(MapFunction):
@@ -326,13 +334,15 @@ decoded_video_stream = video_stream.map(MapDecodeStream())
 # CV PREPROCESSING #
 cropped = decoded_video_stream.map(MapCropImage(310, 920, 120, 650)) #semantic cropping: we know the cars will always pass in a given square: crop around that part
 
-downsampled = cropped.map(MapResizeImage())
+downsampled = cropped.map(MapResizeImage(640, 640))
 
 object_detection = downsampled.map(MapYOLODetection())
 
 color_detection = object_detection.map(MapColorFilter())
 
-llm_answer_extract = color_detection.map(MapLLMExtraction(prompt_extraction))
+llm_reduction = color_detection.map(MapResizeImage(366, 318))
+
+llm_answer_extract = llm_reduction.map(MapLLMExtraction(prompt_extraction))
 
 filtered_stream = llm_answer_extract.filter(PlateFilter(car_plate_pattern))
 
