@@ -1,29 +1,29 @@
-# Multi-Modal Streaming Benchmark
+# Samsara: Towards a Multimodal Stream Processing System
 
-## Pre-requisites (tested on Ubuntu)
-- Have ollama running on your host at address 0.0.0.0:11434 (127.0.0.1 does not work)
-- Install the models you want to run (e.g. Gemma3) locally (use ollama pull command)
-
-
-## 1. Building the docker environment
-
-Before starting the benchmark, you need to make sure that apache flink and kafka are running in a docker environment. After installing docker on your machine, you can use the following commands to create a docker image containing the necessary resources:
+### Background
+Samsara is a proof of concept for a novel query optimizer aimed at enabling Multimodal Stream Processing Systems with the help of Large Language Models(LLMs).
+LLMs are already being employed to support multimodal query processing over databases, but their inherent latency makes them unsuitable for the time-sensitive scenarios of Stream Processing.
+Samsara tackles the challenge by introducing a three-step optimization process aimed at reducing the amount of information sent to the expensive AI-based operators.
 
 
-```
-cd Docker
-docker build -t pyflink -f pyflink.Dockerfile .
-```
-    
-After creating the docker image, you can now compose the environment using
+### Experiments
+To run the experiments it is required to have access to a VLLM (Visual Large Language Model).
+It is also possible to run the experiments in `Test` mode, but the answers of the VLLM are substituted by random choices. 
 
-```
-docker-compose -f env-compose.yml up -d
-```
+#### Config
+The `config.json` file at the root of this project contains configuration parameters for queries, algonside *which* queries will be executed when launching the experiments and the VLLM that will be used.
+If you want to change the VLLM, modify the `"LLM"` key in the json file and enter the name of your VLLM. Additionally, you need to extend the `llm_call.py` file with the API provided by your chosen VLLM.
+It is imperative that the name given to the LLM field in the `config.json` file and the name you use in the `llm_call.py` file match.
 
-As soon as you are finished, you can stop the containers manually by executing
+To run the experiments without any model (thus generating random choices to the model's answers), you can input `Test` in the `"LLM"` field of the `config.json` file.
 
-```
-docker-compose -f env-compose.yml down
-```
+#### Pre-requisites
+The setup was tested on both MacOS, Ubuntu and Arch Linux. 
+- Install the latest version of `miniconda` (or use `Anaconda`).
+- Clone the repository
+- `cd` into it and run `bash setup.sh`. This will install all the necessary dependencies in an `environment` directory created in the current one.
+- run `bash run_experiments.sh` to start executing all the queries defined in the `config.json` file, one by one. 
+
+
+
 

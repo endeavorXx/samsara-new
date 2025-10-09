@@ -6,23 +6,7 @@ import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 from matplotlib.lines import Line2D
 
-
-import stolen_red_cars_metrics
-
-import car_brand_recognition_metrics
-import car_color_recognition_metrics
-import license_plate_recognition_metrics
-import most_popular_brand_metrics
-import most_popular_brand_color_metrics
-import most_popular_color_metrics
-import red_ford_plates_metrics
-import repeating_license_plates_metrics
-import unique_license_plates_metrics
-
-import amount_of_jumping_players_metrics
-import most_offensive_team_metrics
-import spiking_notification_metrics
-import top_3_actions_metrics
+from metrics import *
 
 models = {
    # "Qwen2.5-VL-3B-Instruct" : "2025_10_03_06_06_39/*/10-10",   
@@ -155,7 +139,6 @@ grouped_df = data_df.sort_values(by=(["Query", "Model", "Optimization Level"])).
 grouped_df = grouped_df[grouped_df["Mean Throughput"].apply(lambda x: len(x) == 4)]
 
 grouped_df[["Naive TP", "Semantic TP", "Semantic + Logical TP", "Semantic + Logical + Physical TP"]] = grouped_df["Mean Throughput"].apply(lambda x: pd.Series(x))
-grouped_df.to_csv("insepct.csv", index=False)
 # Select one model for now
 #grouped_df = grouped_df[grouped_df["Model"].isin(["Qwen2.5-VL-3B-Instruct"])]
 
