@@ -17,6 +17,12 @@ It is imperative that the name given to the LLM field in the `config.json` file 
 
 To run the experiments without any model (thus generating random choices to the model's answers), you can input `Test` in the `"LLM"` field of the `config.json` file.
 
+The Tollbooth video and the Volleyball video can be found at this [link](https://drive.google.com/drive/folders/1lY2bdPgo6YBd0i9diD9SdDwMmtcN-MtJ?usp=sharing)
+
+To use them, copy the Tollbooth video in `Samsara/topics/running_example/data/cars-me/04/` and `Samsara/topics/tollbooth/data/cars-me/04/`. 
+Copy the Volleyball video in `Samsara/topics/volleyball/data/0`.
+They are necessary to run the experiments.
+
 #### Pre-requisites
 The setup was tested on both MacOS, Ubuntu and Arch Linux. 
 - Install the latest version of `miniconda` (or use `Anaconda`).
