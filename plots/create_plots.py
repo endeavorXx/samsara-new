@@ -163,7 +163,7 @@ symbols = ["x", "o", "v", "s", "p", "*", "h", "^"]
 cmap = cm.get_cmap('tab10', 8)
 colors = [cmap(i) for i in range(8)]
 
-plt.rcParams.update({'font.size': 20})
+plt.rcParams.update({'font.size': 24})
 
 ################
 
@@ -209,6 +209,7 @@ df_reduced = df_reduced.groupby(["Optimization Level"], as_index=False).agg({
 })
 x_labels = np.where(df_reduced["Optimization Level"] == "Naive", "Naive", "Samsara")
 bars = ax.bar(x_labels, df_reduced["Mean Throughput"])
+bars[1].set_color(colors[1])
 y_ticks = plt.yticks()[0]
 new_ticks = list(y_ticks)+[60]
 plt.yticks(new_ticks)
@@ -221,7 +222,7 @@ for bar in bars:
         ha='center', va='bottom'
     )
 
-plt.xlabel("Optimization Level")
+plt.xlabel("Approach")
 plt.ylabel("Throughput (FPS)")
 plt.savefig("plots/fig-1-plot.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
 
@@ -266,7 +267,7 @@ plt.savefig("plots/throughput_every_level_accumulated.png", bbox_inches='tight',
 
 # Color = Model
 # Shape = Optimization Level
-
+queries = data_df["Query"].unique().tolist()
 fig, ax = plt.subplots(figsize = (24, 12), dpi=200)
 
 # Line for average throughput per optimization level
@@ -292,14 +293,6 @@ opt_legend_handles = [
     for i, opt in enumerate(["Naive",  "Semantic", "Semantic + Logical", "Semantic + Logical + Physical"])
 ]
 
-# Add both legends
-#legend1 = ax.legend(handles=model_legend_handles, title="Model",
-#                    loc='upper center', bbox_to_anchor=(0.25, -0.1), ncol=2)
-#legend2 = ax.legend(handles=opt_legend_handles, title="Optimization Level",
-#                    loc='upper center', bbox_to_anchor=(0.75, -0.1), ncol=2)
-#plt.gca().add_artist(legend1)  # Add first legend manually so it doesn't get overwritten
-
-
 fig.legend(
     handles=model_legend_handles + opt_legend_handles,
     title="Legend (Color = Model, Shape = Optimisation Level)\n",
@@ -307,8 +300,6 @@ fig.legend(
     bbox_to_anchor=(0.5, -0.1),
     ncol=4
 )
-
-#plt.subplots_adjust(bottom=0.01)
 
 plt.xlabel("Mean Accuracy (%)")
 plt.ylabel("Mean Throughput (FPS)")
@@ -357,3 +348,67 @@ plt.gca().add_artist(legend1)  # Add first legend manually so it doesn't get ove
 plt.xlabel("Mean F1 Score (%)")
 plt.ylabel("Mean Throughput (FPS)")
 plt.savefig("plots/f1_vs_throughput.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
+
+
+## Accuracies per query
+queries = data_df["Query"].unique().tolist()
+
+opt_levels = ["Naive", "Semantic + Logical + Physical"]
+# Create color palette for queries
+cmap = cm.get_cmap('tab10', 13)
+colors = [cmap(i) for i in range(13)]
+colors = colors * (len(queries) // len(colors) + 1)  # repeat if needed
+
+symbols = ["x", "o"]
+fig, ax = plt.subplots(figsize=(24, 12), dpi=200)
+
+# Plot average throughput lines per optimization level
+for opt in opt_levels:
+    mean_throughput = data_df[data_df["Optimization Level"] == opt]["Mean Throughput"].mean()
+    ax.axhline(mean_throughput, ls="--", zorder=0, alpha=0.5, lw=1, c="gray")
+    ax.text(
+        x=data_df["Mean Accuracy"].min(),
+        y=mean_throughput + 0.5,
+        s=opt,
+        color='gray',
+        ha='left'
+    )
+
+# Scatter plot for each query and chosen optimization levels
+for i, query in enumerate(queries):
+    for ii, opt in enumerate(opt_levels):
+        query_df = data_df[(data_df["Query"] == query) & (data_df["Optimization Level"] == opt)]
+        ax.scatter(
+            x=query_df["Mean Accuracy"],
+            y=query_df["Mean Throughput"],
+            c=[colors[i]],
+            marker=symbols[ii],
+            s=120
+        )
+
+# Legends
+query_legend_handles = [
+    Line2D([], [], color=colors[i], marker='o', linestyle='None', markersize=10, label=query)
+    for i, query in enumerate(queries)
+]
+
+opt_legend_handles = [
+    Line2D([], [], color='black', marker=symbols[i], linestyle='None', markersize=10, label=opt)
+    for i, opt in enumerate(opt_levels)
+]
+
+fig.legend(
+    handles=query_legend_handles + opt_legend_handles,
+    title="Legend (Color = Query, Shape = Optimisation Level)\n",
+    loc='center left',
+    bbox_to_anchor=(1.02, 0.5),
+    ncol=1,
+    frameon=False
+)
+
+plt.tight_layout(rect=[0, 0, 0.85, 1])  # leave room on the right for the legend
+
+
+plt.xlabel("Mean Accuracy (%)")
+plt.ylabel("Mean Throughput (FPS)")
+plt.savefig("plots/mytest.png", bbox_inches='tight', pad_inches=0.1, dpi=200)

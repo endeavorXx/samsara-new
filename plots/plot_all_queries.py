@@ -161,7 +161,7 @@ data_df["Optimization Level"] = data_df["Optimization Level"].apply(lambda x : r
 symbols = ["x", "o", "v", "s", "p", "*", "h", "^"]
 cmap = cm.get_cmap('tab10', 8)
 colors = [cmap(i) for i in range(8)]
-plt.rcParams.update({'font.size': 22})
+plt.rcParams.update({'font.size': 25})
 
 ################
 
@@ -188,7 +188,7 @@ x = np.arange(len(queries))
 
 #x = np.arange(len(["Naive",  "Semantic", "Semantic + Logical", "Semantic + Logical + Physical"]))
 
-fig, ax = plt.subplots(figsize = (24, 12), dpi=200)
+fig, ax = plt.subplots(figsize = (24, 10), dpi=200)
 
 #ax.axhline(30, ls="--", zorder=0, alpha=0.5, lw=1, c="gray")
 
@@ -225,6 +225,9 @@ ax.axvspan(split_index - 0.5, len(queries) - 0.5, color="lightblue", alpha=0.1)
 # Add section labels
 ax.text(split_index / 2 - 0.5, -4, "Car Queries", ha="center", va="top", fontsize=20, fontweight="bold")
 ax.text(split_index + (len(queries) - split_index) / 2 - 0.5, -4, "Volleyball Queries", ha="center", va="top", fontsize=20, fontweight="bold")
+y_ticks = plt.yticks()[0]
+new_ticks = list(y_ticks)+[60]
+plt.yticks(new_ticks)
 
 # Ensure your x limits cover everything nicely
 ax.set_xlim(-0.5, len(queries) - 0.5)

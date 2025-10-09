@@ -1,4 +1,4 @@
 Model,Optimization Level,Min,Avg,Max
-Qwen2.5-VL-3B-Instruct-quantized.w8a8,Semantic,214.01013299990916,459.9647070405965,910.1366428979505
-Qwen2.5-VL-3B-Instruct-quantized.w8a8,Semantic + Logical,219.53973298069585,646.1629054580997,1037.7248444353422
-Qwen2.5-VL-3B-Instruct-quantized.w8a8,Semantic + Logical + Physical,219.53973298069585,595.1137189840601,936.2769147084375
+Table,Semantic,191.01,480.09,797.72
+Table,Semantic + Logical,218.58,733.00,1010.11
+Table,Semantic + Logical + Physical,226.47,739.57,1042.35

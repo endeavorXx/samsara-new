@@ -26,7 +26,7 @@ import top_3_actions_metrics
 
 models = {
    # "Qwen2.5-VL-3B-Instruct" : "2025_10_03_06_06_39/*/10-10",   
-    "Qwen2.5-VL-3B-Instruct-quantized.w8a8" : "2025_10_02_15_59_48/*/10-10",
+    "Table" : "*/10-10",
    # "Qwen2.5-VL-7B-Instruct" : "2025_10_01_19_49_33/*/10-10",
    # "Qwen2.5-VL-7B-Instruct-quantized.w8a8" : "2025_10_02_06_43_33/*/10-10",
    # "Qwen2.5-VL-72B-Instruct" : "2025_10_04_08_40_00/*/10-10",
@@ -72,8 +72,9 @@ data = {
 for model in models.keys():
     print(model)
     for topic_path in glob.glob(f"results/{model}/{models[model]}"):
-        topic = topic_path.split("/")[3]
+        topic = topic_path.split("/")[2]
 
+        print(topic)
         for query_path in sorted(glob.glob(f"{topic_path}/*")):
             query = query_path.split("/")[-1].replace(".txt", "")
             if query.startswith("red_ford"):
@@ -100,7 +101,6 @@ for model in models.keys():
                     df_query["Window Frames"] = df_query["Window Frames"] + df_query["Skipped Frames"]
 
                 latency = df_query["Frame Latency"] / df_query["Window Frames"]
-
             
 
             data["Model"].append(model)
@@ -112,7 +112,7 @@ for model in models.keys():
             data["Mean F1 Score"].append(F1)
             data["Mean Precision"].append(P)
             data["Mean Recall"].append(R)
-
+            """
             if topic == "volleyball" and query.split("_")[-1] == "logical":
                 data["Model"].append(model)
                 data["Optimization Level"].append("physical")
@@ -123,11 +123,10 @@ for model in models.keys():
                 data["Mean F1 Score"].append(F1) 
                 data["Mean Precision"].append(P)
                 data["Mean Recall"].append(R)
-
+                """
     print("")
 
 data_df = pd.DataFrame(data)
-data_df.to_csv('inspect.csv', index=False)
 def rename_opt_level(l):
     match l:
         case "naive":
@@ -156,7 +155,7 @@ grouped_df = data_df.sort_values(by=(["Query", "Model", "Optimization Level"])).
 grouped_df = grouped_df[grouped_df["Mean Throughput"].apply(lambda x: len(x) == 4)]
 
 grouped_df[["Naive TP", "Semantic TP", "Semantic + Logical TP", "Semantic + Logical + Physical TP"]] = grouped_df["Mean Throughput"].apply(lambda x: pd.Series(x))
-
+grouped_df.to_csv("insepct.csv", index=False)
 # Select one model for now
 #grouped_df = grouped_df[grouped_df["Model"].isin(["Qwen2.5-VL-3B-Instruct"])]
 
@@ -164,6 +163,18 @@ grouped_df[["Naive TP", "Semantic TP", "Semantic + Logical TP", "Semantic + Logi
 for opt in ["Semantic", "Semantic + Logical", "Semantic + Logical + Physical"]:
     grouped_df[f"{opt}"] = grouped_df.apply(lambda x : (x[f"{opt} TP"] / x["Naive TP"]) * 100, axis=1) 
 
+# Define the optimization levels in the desired order
+opt_levels = ["Semantic", "Semantic + Logical", "Semantic + Logical + Physical"]
+"""
+# Compute ratios relative to the previous level (using base TP values)
+for i, opt in enumerate(opt_levels):
+    if i == 0:
+        # First ratio: Semantic / Naive
+        grouped_df[f"{opt} Ratio"] = (grouped_df[f"{opt} TP"] / grouped_df["Naive TP"]) * 100
+    else:
+        prev_opt = opt_levels[i - 1]
+        grouped_df[f"{opt} Ratio"] = (grouped_df[f"{opt} TP"] / grouped_df[f"{prev_opt} TP"]) * 100
+"""
 result = {
     "Model": [],
     "Optimization Level": [],
@@ -177,8 +188,8 @@ for model in models.keys():
     for opt in "Semantic", "Semantic + Logical", "Semantic + Logical + Physical":
         result["Model"].append(model)
         result["Optimization Level"].append(opt)
-        result["Min"].append(model_df[opt].min())
-        result["Avg"].append(model_df[opt].mean())
-        result["Max"].append(model_df[opt].max())
+        result["Min"].append(model_df[f"{opt}"].min())
+        result["Avg"].append(model_df[f"{opt}"].median())
+        result["Max"].append(model_df[f"{opt}"].max())
 
 pd.DataFrame(result).to_csv("plots/results_table.csv", index=False)
