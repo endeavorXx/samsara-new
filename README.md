@@ -22,6 +22,7 @@ The setup was tested on both MacOS, Ubuntu and Arch Linux.
 - Install the latest version of `miniconda` (or use `Anaconda`).
 - Clone the repository
 - `cd` into it and run the `setup.sh` script. This will install all the necessary dependencies in an `environment` directory created in the current one.
+- run `conda activate samsara` to activate the python environment
 - run the `run_experiments.sh` script to start executing all the queries defined in the `config.json` file, one by one. 
 
 
