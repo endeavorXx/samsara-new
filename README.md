@@ -21,8 +21,8 @@ To run the experiments without any model (thus generating random choices to the 
 The setup was tested on both MacOS, Ubuntu and Arch Linux. 
 - Install the latest version of `miniconda` (or use `Anaconda`).
 - Clone the repository
-- `cd` into it and run `bash setup.sh`. This will install all the necessary dependencies in an `environment` directory created in the current one.
-- run `bash run_experiments.sh` to start executing all the queries defined in the `config.json` file, one by one. 
+- `cd` into it and run the `setup.sh` script. This will install all the necessary dependencies in an `environment` directory created in the current one.
+- run the `run_experiments.sh` script to start executing all the queries defined in the `config.json` file, one by one. 
 
 
 
