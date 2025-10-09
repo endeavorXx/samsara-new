@@ -50,7 +50,7 @@ class MapDecodeStream(MapFunction):
             "annotation" : {
                 "actions_left" : decoded_data["actions"][0],
                 "actions_right" : decoded_data["actions"][1]
-            }, # list[list] : [[Actions Left], [Actions Right]]
+            }, 
             "sent" : decoded_data["sent"],
             "in" : time.time()
         }
