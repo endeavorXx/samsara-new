@@ -24,16 +24,17 @@ fi
 
 # Download Apache Flink and JARs
 
-if [ ! -d "$ENV_DIR/flink-1.20.1" ]; then
+if [ ! -d "$ENV_DIR/flink-1.20.3" ]; then
 
-    echo "Apache Flink was not found. Downloading flink-1.20.1 ..."
+    echo "Apache Flink was not found. Downloading flink-1.20.3 ..."
 
-    wget -P "$ENV_DIR/" https://dlcdn.apache.org/flink/flink-1.20.1/flink-1.20.1-bin-scala_2.12.tgz
-    tar -xvzf "$ENV_DIR/flink-1.20.1-bin-scala_2.12.tgz" -C "$ENV_DIR/"
-    rm "$ENV_DIR/flink-1.20.1-bin-scala_2.12.tgz"
+    wget -P "$ENV_DIR/" https://dlcdn.apache.org/flink/flink-1.20.3/flink-1.20.3-bin-scala_2.12.tgz 
 
-    wget -P "$ENV_DIR/flink-1.20.1/lib" https://repo.maven.apache.org/maven2/org/apache/flink/flink-connector-kafka/3.4.0-1.20/flink-connector-kafka-3.4.0-1.20.jar
-    wget -P "$ENV_DIR/flink-1.20.1/lib" https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.4.0/kafka-clients-3.4.0.jar
+    tar -xvzf "$ENV_DIR/flink-1.20.3-bin-scala_2.12.tgz" -C "$ENV_DIR/"
+    rm "$ENV_DIR/flink-1.20.3-bin-scala_2.12.tgz"
+
+    wget -P "$ENV_DIR/flink-1.20.3/lib" https://repo.maven.apache.org/maven2/org/apache/flink/flink-connector-kafka/3.4.0-1.20/flink-connector-kafka-3.4.0-1.20.jar
+    wget -P "$ENV_DIR/flink-1.20.3/lib" https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.4.0/kafka-clients-3.4.0.jar
     
 else
 
