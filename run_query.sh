@@ -121,7 +121,7 @@ done < <(
 
 echo
 echo "Stopping running Flink clusters."
-"$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
+"$ENV_DIR/flink-1.20.3/bin/stop-cluster.sh"
 
 echo 
 echo "+---------- QUERIES ----------+"
@@ -132,11 +132,11 @@ for QUERY in "${!QUERIES[@]}"; do
 
     # Start Flink cluster
     echo
-    "$ENV_DIR/flink-1.20.1/bin/start-cluster.sh"
+    "$ENV_DIR/flink-1.20.3/bin/start-cluster.sh"
 
     sleep 30
 
-    nohup "$ENV_DIR/flink-1.20.1/bin/flink" run -d \
+    nohup "$ENV_DIR/flink-1.20.3/bin/flink" run -d \
         -py "$CURRENT_DIR/${QUERIES[$QUERY]}" \
         --pyFiles llm_call.py,helper_functions.py,yolo11n.pt,config.json
 
@@ -145,7 +145,7 @@ for QUERY in "${!QUERIES[@]}"; do
     JOB_ID=""
 
     while [ -z "$JOB_ID" ]; do
-        JOB_ID=$("$ENV_DIR/flink-1.20.1/bin/flink" list | awk -F' : ' -v job="$QUERY" '$3 ~ ("^" job " \\(") { print $2 }')
+        JOB_ID=$("$ENV_DIR/flink-1.20.3/bin/flink" list | awk -F' : ' -v job="$QUERY" '$3 ~ ("^" job " \\(") { print $2 }')
         if [ -z "$JOB_ID" ]; then
             echo "No jobs yet, waiting."
             sleep 5
@@ -158,11 +158,11 @@ for QUERY in "${!QUERIES[@]}"; do
 
     sleep 10
 
-    "$ENV_DIR/flink-1.20.1/bin/flink" cancel $JOB_ID
+    "$ENV_DIR/flink-1.20.3/bin/flink" cancel $JOB_ID
 
     # Stop Flink cluster
     echo "Stopping Flink cluster."
-    "$ENV_DIR/flink-1.20.1/bin/stop-cluster.sh"
+    "$ENV_DIR/flink-1.20.3/bin/stop-cluster.sh"
 done
 
 echo 

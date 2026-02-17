@@ -164,10 +164,9 @@ for bar in bars:
         f"{height:.2f}",
         ha='center', va='bottom'
     )
-
-plt.xlabel("Approach")
+ax.tick_params(axis='x', labelsize=30)
 plt.ylabel("Throughput (FPS)")
-plt.savefig("plots/throughput-naive-vs-full.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
+plt.savefig("plots/throughput-naive-vs-full.pdf", bbox_inches='tight', pad_inches=0.1, dpi=300)
 
 ################
 
@@ -312,4 +311,4 @@ plt.tight_layout(rect=[0, 0, 0.85, 1])  # leave room on the right for the legend
 
 plt.xlabel("Mean Accuracy (%)")
 plt.ylabel("Mean Throughput (FPS)")
-plt.savefig("plots/throughput-vs-acc-byqueries.png", bbox_inches='tight', pad_inches=0.1, dpi=200)
+plt.savefig("plots/throughput-vs-acc-byqueries.pdf", bbox_inches='tight', pad_inches=0.1, dpi=200)

@@ -214,19 +214,19 @@ ax.axvspan(-0.5, split_index - 0.5, color="lightgray", alpha=0.1)
 ax.axvspan(split_index - 0.5, len(queries) - 0.5, color="lightblue", alpha=0.1)
 
 # Add section labels
-ax.text(split_index / 2 - 0.5, -4, "Car Queries", ha="center", va="top", fontsize=20, fontweight="bold")
-ax.text(split_index + (len(queries) - split_index) / 2 - 0.5, -4, "Volleyball Queries", ha="center", va="top", fontsize=20, fontweight="bold")
+ax.text(split_index / 2 - 0.5, -4, "Car Queries", ha="center", va="top", fontsize=30, fontweight="bold")
+ax.text(split_index + (len(queries) - split_index) / 2 - 0.5, -4, "Volleyball Queries", ha="center", va="top", fontsize=30, fontweight="bold")
 y_ticks = plt.yticks()[0]
 new_ticks = list(y_ticks)+[60]
 plt.yticks(new_ticks)
 
 # Ensure your x limits cover everything nicely
 ax.set_xlim(-0.5, len(queries) - 0.5)
-plt.xlabel("Query")
+#plt.xlabel("Query")
 plt.ylabel("Throughput (FPS)")
 plt.legend(loc="upper right", bbox_to_anchor=(0.99, 0.99))
 
 
-plt.savefig("plots/throughput_every_query_every_level.png", bbox_inches='tight', pad_inches=0.1, dpi=300)
+plt.savefig("plots/throughput_every_query_every_level.pdf", bbox_inches='tight', pad_inches=0.1, dpi=300)
 
 
