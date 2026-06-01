@@ -1,7 +1,7 @@
 #!/usr/bin/bash 
 
-TOPICS=("running_example" "tollbooth" "volleyball")
-#TOPICS=("running_example")
+TOPICS=("running_example_aider")
+#TOPICS=("running_example" "tollbooth" "volleyball")
 
 OUT=$(date +'%Y_%m_%d_%H_%M_%S')
 mkdir -p "logs/$OUT"

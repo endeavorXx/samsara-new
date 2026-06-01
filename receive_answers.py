@@ -31,7 +31,7 @@ consumer = KafkaConsumer(
     )
 
 # Start polling messages
-idle_timeout = 60
+idle_timeout = 180
 last_message_time = time.time()
 received_messages = 0
 

@@ -134,11 +134,17 @@ for QUERY in "${!QUERIES[@]}"; do
     echo
     "$ENV_DIR/flink-1.20.3/bin/start-cluster.sh"
 
+    # Pre-create the output topic so receive_answers.py can subscribe before Flink writes
+    "$ENV_DIR/kafka_2.13-4.1.0/bin/kafka-topics.sh" \
+        --create --topic "$QUERY" \
+        --bootstrap-server localhost:9092 \
+        --partitions 1 --replication-factor 1 --if-not-exists
+
     sleep 30
 
     nohup "$ENV_DIR/flink-1.20.3/bin/flink" run -d \
         -py "$CURRENT_DIR/${QUERIES[$QUERY]}" \
-        --pyFiles llm_call.py,helper_functions.py,yolo11n.pt,config.json
+        --pyFiles llm_call.py,helper_functions.py,yolo11n.pt,config.json,.env
 
     echo "Waiting for the Flink job to be submitted."
 

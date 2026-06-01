@@ -1,0 +1,4 @@
+lsof -i :9092 2>/dev/null; ps aux | grep -E 'kafka|flink' | grep -v grep
+
+cd /home/ubuntu/vashu/Samsara && ./environment/flink-1.20.3/bin/stop-cluster.sh && ./environment/kafka_2.13-4.1.0/bin/kafka-server-stop.sh 2>/dev/null; sleep 2; pkill -f 'kafka.Kafka' 2>/dev/null; pkill -f 'StandaloneSessionCluster' 2>/dev/null; pkill -f 'TaskManagerRunner' 2>/dev/null; sleep 2; rm -rf /tmp/kraft-combined-logs; echo "Cleanup done. Verifying..."; lsof -i :9092 2>/dev/null || echo "Port 9092 is free"; ps aux | grep -E 'kafka|flink' | grep -v grep || echo "No stale processes"
+

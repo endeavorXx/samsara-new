@@ -15,6 +15,6 @@ __pycache__/
 # MAC Stuff
 *.DS_Store
 
-environment/*
+environment/
 #results/*
 nohup.out

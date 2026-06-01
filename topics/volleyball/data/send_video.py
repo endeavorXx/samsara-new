@@ -12,13 +12,17 @@ from kafka import KafkaProducer
 parser=argparse.ArgumentParser()
 parser.add_argument("--topic")
 parser.add_argument("--fps")
+parser.add_argument("--frame-limit", type=int, default=None)
+parser.add_argument("--bootstrap-server", default="localhost:9092")
 args=parser.parse_args()
 
 topic = args.topic
 fps = int(args.fps)
+frame_limit = args.frame_limit
+bootstrap_server = args.bootstrap_server
 
 
-producer = KafkaProducer(bootstrap_servers=['localhost:9092'])
+producer = KafkaProducer(bootstrap_servers=[bootstrap_server])
 
 video_path = "topics/volleyball/data/0/0"
 
@@ -40,6 +44,10 @@ while cap.isOpened():
 
     if not ret:
         print("Can't receive frame (stream end?). Exiting ...")
+        break
+    
+    if frame_limit is not None and frame_id >= frame_limit:
+        print(f"Reached frame limit of {frame_limit}. Exiting ...")
         break
 
     _, buffer = cv.imencode('.jpg', frame)
@@ -67,6 +75,7 @@ while cap.isOpened():
 
     time.sleep(1/fps)
 
+producer.flush()
 cap.release()
 
 print(f"Sent {frame_id} frame(s) to topic {topic}.")

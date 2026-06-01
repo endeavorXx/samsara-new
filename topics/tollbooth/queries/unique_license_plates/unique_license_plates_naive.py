@@ -19,7 +19,7 @@ from pyflink.common.watermark_strategy import TimestampAssigner
 
 from pyflink.datastream import StreamExecutionEnvironment
 from pyflink.datastream.connectors.file_system import FileSource, StreamFormat, FileSink, OutputFileConfig, RollingPolicy
-from pyflink.datastream.connectors.kafka import FlinkKafkaConsumer, KafkaSink, KafkaRecordSerializationSchema, KafkaSource
+from pyflink.datastream.connectors.kafka import FlinkKafkaConsumer, KafkaSink, KafkaRecordSerializationSchema, KafkaSource, KafkaOffsetsInitializer
 from pyflink.datastream.functions import MapFunction, ReduceFunction, ProcessWindowFunction, ProcessAllWindowFunction, FilterFunction, ProcessFunction
 from pyflink.datastream.window import TumblingEventTimeWindows, TumblingProcessingTimeWindows
 
@@ -186,8 +186,9 @@ Analyze the image and follow these rules: If no car is visible, return the strin
 """
 kafka_source = KafkaSource.builder()\
     .set_bootstrap_servers("localhost:9092")\
-    .set_group_id("tollbooth")\
+    .set_group_id("group_unique_license_plates_naive")\
     .set_topics("tollbooth_video")\
+    .set_starting_offsets(KafkaOffsetsInitializer.earliest())\
     .set_value_only_deserializer(SimpleStringSchema())\
     .build()
 

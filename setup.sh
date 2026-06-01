@@ -48,7 +48,7 @@ if [ ! -d "$ENV_DIR/kafka_2.13-4.1.0" ]; then
 
     echo "Apache Kafka was not found. Downloading kafka-2.13-4.1.0 ..."
 
-    wget -P "$ENV_DIR/" https://downloads.apache.org/kafka/4.1.0/kafka_2.13-4.1.0.tgz
+    wget -P "$ENV_DIR/" https://archive.apache.org/dist/kafka/4.1.0/kafka_2.13-4.1.0.tgz
     tar -xvzf "$ENV_DIR/kafka_2.13-4.1.0.tgz" -C "$ENV_DIR/"
     rm "$ENV_DIR/kafka_2.13-4.1.0.tgz"
 
@@ -59,4 +59,11 @@ else
 fi
 
 # Create conda env
-conda env create -f conda_env.yml
+source ~/miniconda3/etc/profile.d/conda.sh
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main || true
+conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r || true
+conda create -n samsara python=3.11.7 -y
+conda activate samsara
+pip install setuptools wheel
+pip install -r requirements.txt
+pip install ujson ultralytics ollama kafka-python kafka-connect-py ComplexJSON dash dash-bootstrap-components dash-core-components dash-html-components dash-table dash_dangerously_set_inner_html plotly scikit-plot torch torchvision

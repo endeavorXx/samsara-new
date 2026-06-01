@@ -17,7 +17,7 @@ from pyflink.common.watermark_strategy import TimestampAssigner
 
 from pyflink.datastream import StreamExecutionEnvironment
 from pyflink.datastream.connectors.file_system import FileSource, StreamFormat, FileSink, OutputFileConfig, RollingPolicy
-from pyflink.datastream.connectors.kafka import FlinkKafkaConsumer, KafkaSink, KafkaRecordSerializationSchema, KafkaSource
+from pyflink.datastream.connectors.kafka import FlinkKafkaConsumer, KafkaSink, KafkaRecordSerializationSchema, KafkaSource, KafkaOffsetsInitializer
 from pyflink.datastream.functions import MapFunction, ReduceFunction, ProcessWindowFunction, ProcessAllWindowFunction, FilterFunction, ProcessFunction
 from pyflink.datastream.window import TumblingEventTimeWindows, TumblingProcessingTimeWindows
 
@@ -153,13 +153,18 @@ class MapAddMetrics(MapFunction):
     
 ###########################
 
-env = StreamExecutionEnvironment.get_execution_environment()
+from pyflink.common import Configuration
+config = Configuration()
+config.set_string("python.fn-execution.bundle.size", "1")
+config.set_string("python.fn-execution.bundle.time", "100")
+env = StreamExecutionEnvironment.get_execution_environment(config)
 
 kafka_source = KafkaSource.builder()\
     .set_bootstrap_servers("localhost:9092")\
-    .set_group_id("volleyball")\
+    .set_group_id("group_spiking_notification_semantic")\
     .set_topics("volleyball_video")\
     .set_value_only_deserializer(SimpleStringSchema())\
+    .set_starting_offsets(KafkaOffsetsInitializer.earliest())\
     .build()
 
 watermark_strategy = WatermarkStrategy.for_bounded_out_of_orderness(Duration.of_seconds(0)).with_timestamp_assigner(lambda event, _ : ujson.loads(event)["timestamp"])
